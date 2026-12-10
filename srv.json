@@ -1,29 +1,243 @@
 {
- "version": 1,
+ "version": 2,
  "config": {
-  "whatsapp": "",
+  "whatsapp": "595983408836",
   "adsUrl": "",
-  "redes": []
+  "redes": [
+   {
+    "nombre": "Facebook",
+    "url": "",
+    "color": "#1877f2",
+    "glifo": "f"
+   },
+   {
+    "nombre": "Instagram",
+    "url": "",
+    "color": "#d62976",
+    "glifo": "IG"
+   },
+   {
+    "nombre": "YouTube",
+    "url": "",
+    "color": "#e52d27",
+    "glifo": "YT"
+   },
+   {
+    "nombre": "TikTok",
+    "url": "",
+    "color": "#111111",
+    "glifo": "TT"
+   }
+  ]
  },
  "groups": [
   {
    "id": "tv",
    "kind": "tv",
    "title": "📺 Canales de TV",
-   "items": []
+   "items": [
+    {
+     "id": "c018",
+     "name": "SRV TV",
+     "type": "m3u8",
+     "url": "https://video.radiosenpy.net/hls/srvtv/srvtv.m3u8",
+     "visible": true
+    },
+    {
+     "id": "mega",
+     "name": "Mega TV",
+     "type": "auto",
+     "url": "https://www.desde-paraguay.com/mega.m3u8",
+     "visible": true
+    },
+    {
+     "id": "nandutitv",
+     "name": "Ñanduti TV",
+     "type": "auto",
+     "url": "https://copacogen.desdeparaguay.net/nandutitv/nandutitv_baja/playlist.m3u8",
+     "visible": true
+    },
+    {
+     "id": "latele",
+     "name": "LaTele",
+     "type": "auto",
+     "url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
+     "visible": true
+    },
+    {
+     "id": "c045",
+     "name": "Foz TV",
+     "type": "m3u8",
+     "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47_output_0.m3u8?session=9TUFkY64rd5Ku7FyRWMbMB",
+     "visible": true
+    },
+    {
+     "id": "br_redetv",
+     "name": "Rede TV PR",
+     "type": "auto",
+     "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w1128736808.m3u8",
+     "visible": true
+    },
+    {
+     "id": "br_tvparanaense",
+     "name": "TV Paranaense",
+     "type": "auto",
+     "url": "https://video09.logicahost.com.br/tvparaense/tvparaense/chunklist_w532657198.m3u8",
+     "visible": true
+    }
+   ]
   },
   {
    "id": "radio",
    "kind": "radio",
    "title": "📻 Radios",
-   "items": []
+   "items": [
+    {
+     "id": "c220",
+     "name": "Radio Progreso de Santa Rita",
+     "type": "radio",
+     "url": "https://radio.host.com.py/9882/stream/1/",
+     "visible": true
+    },
+    {
+     "id": "c221",
+     "name": "Radio Santa Rita",
+     "type": "radio",
+     "url": "https://stm14.voxhd.com.br:11674/stream",
+     "visible": true
+    },
+    {
+     "id": "c218",
+     "name": "Radio Máxima",
+     "type": "radio",
+     "url": "https://stm01.dialpy.com:8020/radiomaxima",
+     "visible": true
+    },
+    {
+     "id": "c226",
+     "name": "Radio Kokue Poty",
+     "type": "radio",
+     "url": "https://radio.host.com.py:7089/;",
+     "visible": true
+    },
+    {
+     "id": "c232",
+     "name": "Radio Original",
+     "type": "radio",
+     "url": "https://stream.radiosenpy.net/8126/;",
+     "visible": true
+    },
+    {
+     "id": "c233",
+     "name": "Radio Triunfo",
+     "type": "radio",
+     "url": "https://panel.wilhost.com:8078/stream",
+     "visible": true
+    },
+    {
+     "id": "c238",
+     "name": "Radio Más",
+     "type": "radio",
+     "url": "https://stream.radiosenpy.net/8002/;",
+     "visible": true
+    },
+    {
+     "id": "c241",
+     "name": "Radio Piribebuy",
+     "type": "radio",
+     "url": "https://rds3.desdeparaguay.net/movpiribebuy/movpiribebuy.stream/playlist.m3u8",
+     "visible": true
+    },
+    {
+     "id": "c250",
+     "name": "Radio Cedroty",
+     "type": "radio",
+     "url": "https://radio.host.com.py:7127/;",
+     "visible": true
+    },
+    {
+     "id": "c253",
+     "name": "Radio OH",
+     "type": "radio",
+     "url": "https://v.orlandohugo.com:10900/;stream.nsv",
+     "visible": true
+    },
+    {
+     "id": "c211",
+     "name": "Radio Palma",
+     "type": "radio",
+     "url": "https://mdstrm.com/audio/62d81d48f5ef320830c8becf/icecast.audio",
+     "visible": true
+    },
+    {
+     "id": "c217",
+     "name": "Romance FM",
+     "type": "radio",
+     "url": "https://rds3.desdeparaguay.net/movromance/movromance.stream/playlist.m3u8",
+     "visible": true
+    },
+    {
+     "id": "c213",
+     "name": "Urbana",
+     "type": "radio",
+     "url": "https://mdstrm.com/audio/62d81cdabff0bc082f8f1a24/icecast.audio",
+     "visible": true
+    },
+    {
+     "id": "c201",
+     "name": "Radio 1000",
+     "type": "radio",
+     "url": "https://1000noticias.live:8000/radio.mp3",
+     "visible": true
+    },
+    {
+     "id": "c210",
+     "name": "E40",
+     "type": "radio",
+     "url": "https://mdstrm.com/audio/62d81cfbbfbcee0837ba1b60/icecast.audio",
+     "visible": true
+    }
+   ]
   },
   {
    "id": "cam",
    "kind": "cam",
    "title": "🎥 Cámaras",
-   "items": []
+   "items": [
+    {
+     "id": "c164",
+     "name": "Atacado Connect",
+     "type": "m3u8",
+     "url": "https://video02.logicahost.com.br/brimostech/camatg01.stream/main_stream.m3u8",
+     "visible": true,
+     "alt": {
+      "type": "iframe",
+      "url": "https://izidisplay.com/AoVivo/Ponte"
+     }
+    },
+    {
+     "id": "c166",
+     "name": "Sentido Brasil",
+     "type": "iframe",
+     "url": "https://playerv.logicahost.com.br/video-ip-camera/portovelhomamore//false/false/V2tjeGMyRXhjRmhQU0dSUFVYcFdlbGxxU210alJtdDVVbTA1YVUwd05IZFVSekZQWkcxS1ZFNVhiR3BhZWpBNStS/16:9/V1ZWb1UwMUhUa2xVVkZwTlpWUm5PUT09K1I=/fozpontedaamizadesentidobrasil.stream/",
+     "visible": true
+    },
+    {
+     "id": "c167",
+     "name": "Aduana BR-277",
+     "type": "m3u8",
+     "url": "https://video04.logicahost.com.br/portovelhomamore/fozaduanapontedaamizade.stream/chunklist_w450042140.m3u8",
+     "visible": true
+    },
+    {
+     "id": "c168",
+     "name": "BR-277 Sent. Ponte",
+     "type": "iframe",
+     "url": "https://playerv.logicahost.com.br/video-ip-camera/portaldacidade//false/false/V2tjeGMyRXhjRmhQU0dST1lWUldlbGxxU210alJtdDVVbTA1YVUwd05IZFVSekZQWkcxS1ZFNVhiR3BhZWpBNStS/16:9/aHR0cHM6Ly8rMQ==/fozsentidopontedaamizade01.stream/",
+     "visible": true
+    }
+   ]
   }
  ],
- "updated": "2026-12-10T15:39:59.958Z"
+ "updated": "2026-12-10T15:40:35.356Z"
 }
