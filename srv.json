@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -49,7 +49,7 @@
      "name": "Mega TV",
      "type": "auto",
      "url": "https://www.desde-paraguay.com/mega.m3u8",
-     "visible": true,
+     "visible": false,
      "live": true
     },
     {
@@ -64,7 +64,7 @@
      "name": "LaTele",
      "type": "auto",
      "url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
-     "visible": true,
+     "visible": false,
      "live": true
     },
     {
@@ -247,5 +247,5 @@
    ]
   }
  ],
- "updated": "2026-12-10T23:02:08.432Z"
+ "updated": "2026-12-10T23:41:52.666Z"
 }
