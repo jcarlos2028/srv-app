@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -41,14 +41,16 @@
      "name": "SRV TV",
      "type": "m3u8",
      "url": "https://video.radiosenpy.net/hls/srvtv/srvtv.m3u8",
-     "visible": true
+     "visible": true,
+     "live": true
     },
     {
      "id": "mega",
      "name": "Mega TV",
      "type": "auto",
      "url": "https://www.desde-paraguay.com/mega.m3u8",
-     "visible": true
+     "visible": true,
+     "live": true
     },
     {
      "id": "nandutitv",
@@ -62,14 +64,16 @@
      "name": "LaTele",
      "type": "auto",
      "url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
-     "visible": true
+     "visible": true,
+     "live": true
     },
     {
      "id": "c045",
      "name": "Foz TV",
      "type": "m3u8",
      "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47_output_0.m3u8?session=9TUFkY64rd5Ku7FyRWMbMB",
-     "visible": true
+     "visible": true,
+     "live": true
     },
     {
      "id": "br_redetv",
@@ -83,7 +87,8 @@
      "name": "TV Paranaense",
      "type": "auto",
      "url": "https://video09.logicahost.com.br/tvparaense/tvparaense/chunklist_w532657198.m3u8",
-     "visible": true
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -242,5 +247,5 @@
    ]
   }
  ],
- "updated": "2026-12-10T15:55:40.980Z"
+ "updated": "2026-12-10T23:02:08.432Z"
 }
