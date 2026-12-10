@@ -1,1 +1,29 @@
-{}
+{
+ "version": 1,
+ "config": {
+  "whatsapp": "",
+  "adsUrl": "",
+  "redes": []
+ },
+ "groups": [
+  {
+   "id": "tv",
+   "kind": "tv",
+   "title": "📺 Canales de TV",
+   "items": []
+  },
+  {
+   "id": "radio",
+   "kind": "radio",
+   "title": "📻 Radios",
+   "items": []
+  },
+  {
+   "id": "cam",
+   "kind": "cam",
+   "title": "🎥 Cámaras",
+   "items": []
+  }
+ ],
+ "updated": "2026-12-10T15:39:59.958Z"
+}
