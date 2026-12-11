@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 13,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -128,6 +128,14 @@
      "id": "nmxicfmhqnx",
      "name": "Tv Cultura- Brasil",
      "url": "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxichvty6s",
+     "name": "Tv Series- Brasil",
+     "url": "https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -289,6 +297,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T02:05:33.317Z",
+ "updated": "2026-12-11T02:07:08.038Z",
  "ads": []
 }
