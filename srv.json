@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -64,7 +64,7 @@
      "name": "Parana TV",
      "type": "m3u8",
      "url": "https://edge.enhdtv.com/8050/index.m3u8",
-     "visible": false,
+     "visible": true,
      "live": true
     },
     {
@@ -255,6 +255,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T01:53:08.139Z",
+ "updated": "2026-12-11T01:53:14.776Z",
  "ads": []
 }
