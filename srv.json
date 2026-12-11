@@ -1,12 +1,12 @@
 {
- "version": 15,
+ "version": 16,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
   "redes": [
    {
     "nombre": "Facebook",
-    "url": "",
+    "url": "https://www.facebook.com/share/1D31jYPcQP/",
     "color": "#1877f2",
     "glifo": "f"
    },
@@ -305,6 +305,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T09:19:55.897Z",
+ "updated": "2026-12-11T09:22:17.127Z",
  "ads": []
 }
