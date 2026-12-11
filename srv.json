@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -57,7 +57,8 @@
      "name": "Ñanduti TV",
      "type": "auto",
      "url": "https://copacogen.desdeparaguay.net/nandutitv/nandutitv_baja/playlist.m3u8",
-     "visible": true
+     "visible": true,
+     "live": true
     },
     {
      "id": "latele",
@@ -80,7 +81,8 @@
      "name": "Rede TV PR",
      "type": "auto",
      "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w1128736808.m3u8",
-     "visible": true
+     "visible": true,
+     "live": true
     },
     {
      "id": "br_tvparanaense",
@@ -95,6 +97,14 @@
      "name": "Tv Max - Santa Rita",
      "url": "https://tvmaxima.ddns.net/memfs/aa1f9209-0def-4cff-b26d-c4bd0f4aac8a_output_0.m3u8?session=6pZA5NRSvjStTnfUTRe37Q",
      "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxic56gmwv",
+     "name": "Tv Al Aire - Caaguazu",
+     "url": "https://video.hostingcaaguazu.com:19360/tvairepy/tvairepy.m3u8",
+     "type": "m3u8",
      "visible": true,
      "live": true
     }
@@ -255,6 +265,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T01:53:14.776Z",
+ "updated": "2026-12-11T01:58:22.508Z",
  "ads": []
 }
