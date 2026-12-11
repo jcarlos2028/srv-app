@@ -1,5 +1,5 @@
 {
- "version": 13,
+ "version": 14,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -89,8 +89,9 @@
      "name": "TV Paranaense",
      "type": "auto",
      "url": "https://video09.logicahost.com.br/tvparaense/tvparaense/chunklist_w532657198.m3u8",
-     "visible": true,
-     "live": true
+     "visible": false,
+     "live": true,
+     "note": "no funciona"
     },
     {
      "id": "nmxibzeddm3",
@@ -137,6 +138,14 @@
      "name": "Tv Series- Brasil",
      "url": "https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8",
      "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxicpqt274",
+     "name": "Tv Historia - Brasil",
+     "url": "https://video10.logicahost.com.br/tvhistoria/tvhistoria/chunklist_w232165329.m3u8",
+     "type": "m3u8",
      "visible": true,
      "live": true
     }
@@ -297,6 +306,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T02:07:08.038Z",
+ "updated": "2026-12-11T02:13:18.909Z",
  "ads": []
 }
