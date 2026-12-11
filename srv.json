@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -61,9 +61,9 @@
     },
     {
      "id": "latele",
-     "name": "LaTele",
-     "type": "auto",
-     "url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
+     "name": "Parana TV",
+     "type": "m3u8",
+     "url": "https://edge.enhdtv.com/8050/index.m3u8",
      "visible": false,
      "live": true
     },
@@ -247,6 +247,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T01:51:09.237Z",
+ "updated": "2026-12-11T01:51:53.562Z",
  "ads": []
 }
