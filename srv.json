@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 12,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -120,6 +120,14 @@
      "id": "nmxicd26y83",
      "name": "Canal 6 - Posadas, Argentina",
      "url": "https://iptv.ixfo.com.ar:30443/live/c6digital/playlist.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxicfmhqnx",
+     "name": "Tv Cultura- Brasil",
+     "url": "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -281,6 +289,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T02:03:46.587Z",
+ "updated": "2026-12-11T02:05:33.317Z",
  "ads": []
 }
