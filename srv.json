@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -12,7 +12,7 @@
    },
    {
     "nombre": "Instagram",
-    "url": "",
+    "url": "https://www.instagram.com/santa_rita_vision_noticias?dmpr=NjZkamh5djM1b3lh",
     "color": "#d62976",
     "glifo": "IG"
    },
@@ -305,6 +305,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T09:22:17.127Z",
+ "updated": "2026-12-11T09:25:32.048Z",
  "ads": []
 }
