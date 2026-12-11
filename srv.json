@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -46,10 +46,10 @@
     },
     {
      "id": "mega",
-     "name": "Mega TV",
+     "name": "Canal PRO",
      "type": "auto",
-     "url": "https://www.desde-paraguay.com/mega.m3u8",
-     "visible": false,
+     "url": "https://www.desde-paraguay.com/pro.m3u8",
+     "visible": true,
      "live": true
     },
     {
@@ -247,5 +247,6 @@
    ]
   }
  ],
- "updated": "2026-12-10T23:41:52.666Z"
+ "updated": "2026-12-11T01:51:09.237Z",
+ "ads": []
 }
