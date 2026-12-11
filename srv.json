@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 21,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -313,14 +313,14 @@
    ]
   }
  ],
- "updated": "2026-12-11T10:32:16.119Z",
+ "updated": "2026-12-11T10:36:23.036Z",
  "ads": [
   {
    "id": "admxiujo9i",
    "name": "banner contarapido",
    "image": "https://raw.githubusercontent.com/jcarlos2028/srv-app/main/ads/admxiujo9i.jpg",
    "link": "",
-   "active": true
+   "active": false
   }
  ]
 }
