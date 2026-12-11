@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -105,6 +105,22 @@
      "name": "Tv Al Aire - Caaguazu",
      "url": "https://video.hostingcaaguazu.com:19360/tvairepy/tvairepy.m3u8",
      "type": "m3u8",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxic8kwak6",
+     "name": "El Trece- Argentina",
+     "url": "https://livetrx01.vodgc.net/eltrecetv/index.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxicd26y83",
+     "name": "Canal 6 - Posadas, Argentina",
+     "url": "https://iptv.ixfo.com.ar:30443/live/c6digital/playlist.m3u8",
+     "type": "auto",
      "visible": true,
      "live": true
     }
@@ -265,6 +281,6 @@
    ]
   }
  ],
- "updated": "2026-12-11T01:58:22.508Z",
+ "updated": "2026-12-11T02:03:46.587Z",
  "ads": []
 }
