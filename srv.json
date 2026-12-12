@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -69,10 +69,34 @@
      "live": true
     },
     {
+     "id": "nmxkb586j2t",
+     "name": "Mega Tv",
+     "url": "https://www.desde-paraguay.com/mega.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxibzeddm3",
+     "name": "Tv Max - Santa Rita",
+     "url": "https://tvmaxima.ddns.net/memfs/aa1f9209-0def-4cff-b26d-c4bd0f4aac8a_output_0.m3u8?session=6pZA5NRSvjStTnfUTRe37Q",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
      "id": "c045",
      "name": "Foz TV",
      "type": "m3u8",
      "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47_output_0.m3u8?session=9TUFkY64rd5Ku7FyRWMbMB",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxic56gmwv",
+     "name": "Tv Al Aire - Caaguazu",
+     "url": "https://video.hostingcaaguazu.com:19360/tvairepy/tvairepy.m3u8",
+     "type": "m3u8",
      "visible": true,
      "live": true
     },
@@ -90,22 +114,6 @@
      "type": "auto",
      "url": "https://video09.logicahost.com.br/tvparaense/tvparaense/chunklist_w532657198.m3u8",
      "visible": false,
-     "live": true
-    },
-    {
-     "id": "nmxibzeddm3",
-     "name": "Tv Max - Santa Rita",
-     "url": "https://tvmaxima.ddns.net/memfs/aa1f9209-0def-4cff-b26d-c4bd0f4aac8a_output_0.m3u8?session=6pZA5NRSvjStTnfUTRe37Q",
-     "type": "auto",
-     "visible": true,
-     "live": true
-    },
-    {
-     "id": "nmxic56gmwv",
-     "name": "Tv Al Aire - Caaguazu",
-     "url": "https://video.hostingcaaguazu.com:19360/tvairepy/tvairepy.m3u8",
-     "type": "m3u8",
-     "visible": true,
      "live": true
     },
     {
@@ -313,7 +321,7 @@
    ]
   }
  ],
- "updated": "2026-12-11T11:16:20.855Z",
+ "updated": "2026-12-12T11:05:58.305Z",
  "ads": [
   {
    "id": "admxiujo9i",
