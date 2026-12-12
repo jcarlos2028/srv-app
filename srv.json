@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 28,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -121,7 +121,7 @@
      "name": "TV Paranaense",
      "type": "auto",
      "url": "https://video09.logicahost.com.br/tvparaense/tvparaense/chunklist_w532657198.m3u8",
-     "visible": true,
+     "visible": false,
      "live": true
     },
     {
@@ -329,7 +329,7 @@
    ]
   }
  ],
- "updated": "2026-12-12T13:24:17.253Z",
+ "updated": "2026-12-12T13:25:29.040Z",
  "ads": [
   {
    "id": "admxiujo9i",
