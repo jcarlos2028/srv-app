@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -61,6 +61,14 @@
      "live": true
     },
     {
+     "id": "nmxkb8dphcp",
+     "name": "SNT",
+     "url": "https://ddycmnicl95kp.cloudfront.net/live/25646ipbno2g/master.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
      "id": "latele",
      "name": "Parana TV",
      "type": "m3u8",
@@ -85,18 +93,18 @@
      "live": true
     },
     {
-     "id": "c045",
-     "name": "Foz TV",
-     "type": "m3u8",
-     "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47_output_0.m3u8?session=9TUFkY64rd5Ku7FyRWMbMB",
-     "visible": true,
-     "live": true
-    },
-    {
      "id": "nmxic56gmwv",
      "name": "Tv Al Aire - Caaguazu",
      "url": "https://video.hostingcaaguazu.com:19360/tvairepy/tvairepy.m3u8",
      "type": "m3u8",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "c045",
+     "name": "Foz TV",
+     "type": "m3u8",
+     "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47_output_0.m3u8?session=9TUFkY64rd5Ku7FyRWMbMB",
      "visible": true,
      "live": true
     },
@@ -153,14 +161,6 @@
      "name": "Tv Historia - Brasil",
      "url": "https://video10.logicahost.com.br/tvhistoria/tvhistoria/chunklist_w232165329.m3u8",
      "type": "m3u8",
-     "visible": true,
-     "live": true
-    },
-    {
-     "id": "nmxkb8dphcp",
-     "name": "SNT",
-     "url": "https://ddycmnicl95kp.cloudfront.net/live/25646ipbno2g/master.m3u8",
-     "type": "auto",
      "visible": true,
      "live": true
     }
@@ -329,7 +329,7 @@
    ]
   }
  ],
- "updated": "2026-12-12T11:07:16.405Z",
+ "updated": "2026-12-12T11:07:43.370Z",
  "ads": [
   {
    "id": "admxiujo9i",
