@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -161,6 +161,14 @@
      "name": "Tv Historia - Brasil",
      "url": "https://video10.logicahost.com.br/tvhistoria/tvhistoria/chunklist_w232165329.m3u8",
      "type": "m3u8",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxkq4liyae",
+     "name": "RS sports",
+     "url": "https://cdn-tiva-video07-logicahost-com-br.soultv.com.br/rssports01/rssports01/main_stream.m3u8",
+     "type": "auto",
      "visible": true,
      "live": true
     }
@@ -329,7 +337,7 @@
    ]
   }
  ],
- "updated": "2026-12-12T13:25:29.040Z",
+ "updated": "2026-12-12T18:04:37.851Z",
  "ads": [
   {
    "id": "admxiujo9i",
