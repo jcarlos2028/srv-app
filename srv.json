@@ -1,5 +1,5 @@
 {
- "version": 24,
+ "version": 25,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -153,6 +153,14 @@
      "name": "Tv Historia - Brasil",
      "url": "https://video10.logicahost.com.br/tvhistoria/tvhistoria/chunklist_w232165329.m3u8",
      "type": "m3u8",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmxkb8dphcp",
+     "name": "SNT",
+     "url": "https://ddycmnicl95kp.cloudfront.net/live/25646ipbno2g/master.m3u8",
+     "type": "auto",
      "visible": true,
      "live": true
     }
@@ -321,7 +329,7 @@
    ]
   }
  ],
- "updated": "2026-12-12T11:05:58.305Z",
+ "updated": "2026-12-12T11:07:16.405Z",
  "ads": [
   {
    "id": "admxiujo9i",
