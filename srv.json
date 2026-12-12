@@ -1,5 +1,5 @@
 {
- "version": 35,
+ "version": 36,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -341,11 +341,19 @@
      "url": "https://playerv.logicahost.com.br/video-ip-camera/portaldacidade//false/false/V2tjeGMyRXhjRmhQU0dST1lWUldlbGxxU210alJtdDVVbTA1YVUwd05IZFVSekZQWkcxS1ZFNVhiR3BhZWpBNStS/16:9/aHR0cHM6Ly8rMQ==/fozsentidopontedaamizade01.stream/",
      "visible": false,
      "note": "link caido"
+    },
+    {
+     "id": "nmxksbckz4w",
+     "name": "Ponte Tancredo Neves - Sentido Argentina",
+     "url": "https://video02.logicahost.com.br/portaldacidade/fozpontetancredoneves.stream/chunklist_w1092168057.m3u8",
+     "type": "m3u8",
+     "visible": true,
+     "live": true
     }
    ]
   }
  ],
- "updated": "2026-12-12T18:56:05.534Z",
+ "updated": "2026-12-12T19:05:41.936Z",
  "ads": [
   {
    "id": "admxiujo9i",
