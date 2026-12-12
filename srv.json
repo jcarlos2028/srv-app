@@ -1,5 +1,5 @@
 {
- "version": 29,
+ "version": 30,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -171,6 +171,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmxkra8i3ux",
+     "name": "Globo Tv -Brasilia",
+     "url": "http://79.127.238.228:14173",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -337,7 +345,7 @@
    ]
   }
  ],
- "updated": "2026-12-12T18:04:37.851Z",
+ "updated": "2026-12-12T18:36:52.859Z",
  "ads": [
   {
    "id": "admxiujo9i",
