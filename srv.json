@@ -1,5 +1,5 @@
 {
- "version": 37,
+ "version": 38,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -73,8 +73,9 @@
      "name": "Telefuturo",
      "url": "https://zn1tf.desdeparaguay.net/telefuturo/telefuturo_py_alta/playlist.m3u8?k=2c0e4b207e641a1a7a63a24237d902b4008fd9b912ec3334471f762539db1d78&exp=1797101519",
      "type": "auto",
-     "visible": true,
-     "live": true
+     "visible": false,
+     "live": true,
+     "note": "token off"
     },
     {
      "id": "latele",
@@ -353,7 +354,7 @@
    ]
   }
  ],
- "updated": "2026-12-18T16:46:32.056Z",
+ "updated": "2026-12-19T11:47:10.271Z",
  "ads": [
   {
    "id": "admxiujo9i",
