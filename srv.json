@@ -1,5 +1,5 @@
 {
- "version": 47,
+ "version": 48,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -382,11 +382,19 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy04207qnv",
+     "name": "Puente Ayrton Senna",
+     "url": "https://5b33b873179a2.streamlock.net:1443/cameraguaira/cameraguaira.stream/chunklist_w486680674.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   }
  ],
- "updated": "2026-12-23T12:29:07.753Z",
+ "updated": "2026-12-23T12:31:11.539Z",
  "ads": [
   {
    "id": "admxiujo9i",
