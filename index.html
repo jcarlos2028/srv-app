@@ -619,7 +619,7 @@ var I18N = {
     rError: 'Sin conexión. Toca ▶ para reintentar', rPause: 'Pausar', rPlay: 'Reproducir', rStop: 'Detener',
     noSignal: 'Sin señal configurada', copied: 'Link copiado', shareText: 'Mira Santa Rita Visión y más canales en vivo',
     waMsg: 'Hola Santa Rita Visión, quisiera hacer una consulta.', radioLive: 'Radio en vivo', tvLive: 'TV en vivo',
-    cast: 'Transmitir a TV', castingTo: 'Transmitiendo a', castStop: 'Detener transmisión', castEnded: 'Transmisión finalizada', castNo: 'Este canal no se puede transmitir; se ve en el celular'
+    cast: 'Transmitir a TV', castBuscando: 'Buscando Chromecast en tu WiFi…', castingTo: 'Transmitiendo a', castStop: 'Detener transmisión', castEnded: 'Transmisión finalizada', castNo: 'Este canal no se puede transmitir; se ve en el celular'
   },
   pt: {
     menuOpen: 'Abrir menu', menuClose: 'Fechar menu', share: 'Compartilhar', back: 'Voltar',
@@ -638,7 +638,7 @@ var I18N = {
     rError: 'Sem conexão. Toque em ▶ para tentar de novo', rPause: 'Pausar', rPlay: 'Reproduzir', rStop: 'Parar',
     noSignal: 'Sinal não configurado', copied: 'Link copiado', shareText: 'Assista à Santa Rita Visión e mais canais ao vivo',
     waMsg: 'Olá Santa Rita Visión, gostaria de fazer uma consulta.', radioLive: 'Rádio ao vivo', tvLive: 'TV ao vivo',
-    cast: 'Transmitir para a TV', castingTo: 'Transmitindo para', castStop: 'Parar transmissão', castEnded: 'Transmissão encerrada', castNo: 'Este canal não pode ser transmitido; assista no celular'
+    cast: 'Transmitir para a TV', castBuscando: 'Procurando Chromecast no seu WiFi…', castingTo: 'Transmitindo para', castStop: 'Parar transmissão', castEnded: 'Transmissão encerrada', castNo: 'Este canal não pode ser transmitido; assista no celular'
   }
 };
 var MESES = {
@@ -895,7 +895,7 @@ var castEstado = 'noDevicesAvailable', castNombre = '', castCanal = null;
 function castActivo() { return NATIVO && castEstado === 'connected'; }
 function castBoton() {
   var b = $('#cast-btn'); if (!b) return;
-  b.hidden = !(NATIVO && castEstado !== 'noDevicesAvailable');
+  b.hidden = !NATIVO; // siempre visible en la app: al tocarlo la lista de dispositivos hace su propia búsqueda
   b.classList.toggle('on', castEstado === 'connected'); b.setAttribute('aria-label', t('cast'));
 }
 function castCargar(c, url) {
@@ -915,7 +915,10 @@ window.srvCast = function (m) {
     overlay('info', t('castEnded'), t('backToTv'), volverTV);
   }
 };
-$('#cast-btn').addEventListener('click', function () { nat({ t: 'cast-dialog' }); });
+$('#cast-btn').addEventListener('click', function () {
+  if (castEstado === 'noDevicesAvailable' || /debug/.test(location.hash)) toast(t('castBuscando') + ' [' + castEstado + ']');
+  nat({ t: 'cast-dialog' });
+});
 
 /* ══════════════ Radio (con pantalla bloqueada, controles del celular y reconexión) ══════════════ */
 var audio = $('#audio'), radioHls = null, radioToken = 0, radioDeseado = false, radioIntentos = 0, radioTimer = null;
@@ -1048,6 +1051,7 @@ document.addEventListener('visibilitychange', function () { // al volver a la ap
   if (!document.hidden && radioActual && radioDeseado && audio.paused) audio.play().catch(function () { radioFalla(radioToken); });
 });
 mediaSessionIniciar();
+castBoton();
 if (NATIVO) nat({ t: 'cast-sync' }); // pide a la app el estado actual del Chromecast
 
 /* ══════════════ Fecha, clima y WhatsApp ══════════════ */
