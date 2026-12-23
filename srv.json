@@ -1,5 +1,5 @@
 {
- "version": 39,
+ "version": 40,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -180,6 +180,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmxzdj7b4dm",
+     "name": "Catv 1",
+     "url": "https://5b33b873179a2.streamlock.net:1443/live/livestream/playlist.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -354,7 +362,7 @@
    ]
   }
  ],
- "updated": "2026-12-20T13:36:08.871Z",
+ "updated": "2026-12-23T00:08:13.106Z",
  "ads": [
   {
    "id": "admxiujo9i",
