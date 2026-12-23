@@ -1,5 +1,5 @@
 {
- "version": 41,
+ "version": 42,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -196,6 +196,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmxzdn68a5l",
+     "name": "BAND",
+     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -370,7 +378,7 @@
    ]
   }
  ],
- "updated": "2026-12-23T00:08:41.360Z",
+ "updated": "2026-12-23T00:11:17.998Z",
  "ads": [
   {
    "id": "admxiujo9i",
