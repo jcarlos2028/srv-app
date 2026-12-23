@@ -1,5 +1,5 @@
 {
- "version": 45,
+ "version": 46,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -374,11 +374,19 @@
      "type": "m3u8",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy03xpxw43",
+     "name": "Puente de la Integracion",
+     "url": "https://5b33b873179a2.streamlock.net:1443/ponteintegracao/ponteintegracao.stream/chunklist_w68353082.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   }
  ],
- "updated": "2026-12-23T00:33:42.635Z",
+ "updated": "2026-12-23T12:27:21.399Z",
  "ads": [
   {
    "id": "admxiujo9i",
