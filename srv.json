@@ -1,5 +1,5 @@
 {
- "version": 43,
+ "version": 44,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -56,7 +56,7 @@
      "id": "nandutitv",
      "name": "Ñanduti TV",
      "type": "auto",
-     "url": "https://copacogen.desdeparaguay.net/nandutitv/nandutitv_baja/playlist.m3u8",
+     "url": "https://copaco.desdeparaguay.net/nandutitv/nandutitv_baja/playlist.m3u8",
      "visible": true,
      "live": true
     },
@@ -378,7 +378,7 @@
    ]
   }
  ],
- "updated": "2026-12-23T00:11:45.883Z",
+ "updated": "2026-12-23T00:31:57.761Z",
  "ads": [
   {
    "id": "admxiujo9i",
