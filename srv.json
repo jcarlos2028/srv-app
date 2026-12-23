@@ -1,5 +1,5 @@
 {
- "version": 46,
+ "version": 47,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -345,11 +345,11 @@
     },
     {
      "id": "c166",
-     "name": "Sentido Brasil",
-     "type": "iframe",
-     "url": "https://playerv.logicahost.com.br/video-ip-camera/portovelhomamore//false/false/V2tjeGMyRXhjRmhQU0dSUFVYcFdlbGxxU210alJtdDVVbTA1YVUwd05IZFVSekZQWkcxS1ZFNVhiR3BhZWpBNStS/16:9/V1ZWb1UwMUhUa2xVVkZwTlpWUm5PUT09K1I=/fozpontedaamizadesentidobrasil.stream/",
-     "visible": false,
-     "note": "link off"
+     "name": "Aduanas BR",
+     "type": "auto",
+     "url": "https://5b33b873179a2.streamlock.net:1443/camerafozaduana/camerafozaduana.stream/chunklist_w817946731.m3u8",
+     "visible": true,
+     "live": true
     },
     {
      "id": "c167",
@@ -386,7 +386,7 @@
    ]
   }
  ],
- "updated": "2026-12-23T12:27:21.399Z",
+ "updated": "2026-12-23T12:29:07.753Z",
  "ads": [
   {
    "id": "admxiujo9i",
