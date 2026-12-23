@@ -1,5 +1,5 @@
 {
- "version": 56,
+ "version": 57,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -87,11 +87,10 @@
     {
      "id": "nmxkra8i3ux",
      "name": "Telefuturo",
-     "url": "https://www.desdepylabs.com/External/tvaccion/telefuturo",
-     "type": "nosandbox",
+     "url": "https://www.telefuturo.com.py/envivo",
+     "type": "auto",
      "visible": true,
-     "live": true,
-     "note": "Ok"
+     "live": true
     },
     {
      "id": "nmxibzeddm3",
@@ -394,7 +393,7 @@
    ]
   }
  ],
- "updated": "2026-12-23T13:48:13.452Z",
+ "updated": "2026-12-23T13:53:38.051Z",
  "ads": [
   {
    "id": "admxiujo9i",
