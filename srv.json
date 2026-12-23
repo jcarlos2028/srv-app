@@ -1,5 +1,5 @@
 {
- "version": 54,
+ "version": 55,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -87,7 +87,7 @@
     {
      "id": "nmxkra8i3ux",
      "name": "Telefuturo",
-     "url": "https://wwww.desdepylabs.com/External/tvaccion/telefuturo",
+     "url": "https://www.desdepylabs.com/External/tvaccion/telefuturo",
      "type": "auto",
      "visible": true,
      "live": true,
@@ -394,7 +394,7 @@
    ]
   }
  ],
- "updated": "2026-12-23T13:42:44.630Z",
+ "updated": "2026-12-23T13:44:19.895Z",
  "ads": [
   {
    "id": "admxiujo9i",
