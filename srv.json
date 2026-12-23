@@ -1,5 +1,5 @@
 {
- "version": 44,
+ "version": 45,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -45,10 +45,10 @@
      "live": true
     },
     {
-     "id": "mega",
-     "name": "Canal PRO",
+     "id": "nmxkb8dphcp",
+     "name": "SNT",
+     "url": "https://ddycmnicl95kp.cloudfront.net/live/25646ipbno2g/master.m3u8",
      "type": "auto",
-     "url": "https://www.desde-paraguay.com/pro.m3u8",
      "visible": true,
      "live": true
     },
@@ -61,21 +61,12 @@
      "live": true
     },
     {
-     "id": "nmxkb8dphcp",
-     "name": "SNT",
-     "url": "https://ddycmnicl95kp.cloudfront.net/live/25646ipbno2g/master.m3u8",
+     "id": "mega",
+     "name": "Canal PRO",
      "type": "auto",
+     "url": "https://www.desde-paraguay.com/pro.m3u8",
      "visible": true,
      "live": true
-    },
-    {
-     "id": "nmxkra8i3ux",
-     "name": "Telefuturo",
-     "url": "https://zn1tf.desdeparaguay.net/telefuturo/telefuturo_py_alta/playlist.m3u8?k=2c0e4b207e641a1a7a63a24237d902b4008fd9b912ec3334471f762539db1d78&exp=1797101519",
-     "type": "auto",
-     "visible": false,
-     "live": true,
-     "note": "token off"
     },
     {
      "id": "latele",
@@ -92,6 +83,15 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmxkra8i3ux",
+     "name": "Telefuturo",
+     "url": "https://zn1tf.desdeparaguay.net/telefuturo/telefuturo_py_alta/playlist.m3u8?k=2c0e4b207e641a1a7a63a24237d902b4008fd9b912ec3334471f762539db1d78&exp=1797101519",
+     "type": "auto",
+     "visible": false,
+     "live": true,
+     "note": "token off"
     },
     {
      "id": "nmxibzeddm3",
@@ -378,7 +378,7 @@
    ]
   }
  ],
- "updated": "2026-12-23T00:31:57.761Z",
+ "updated": "2026-12-23T00:33:42.635Z",
  "ads": [
   {
    "id": "admxiujo9i",
