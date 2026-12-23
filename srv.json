@@ -1,5 +1,5 @@
 {
- "version": 48,
+ "version": 49,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -369,7 +369,7 @@
     },
     {
      "id": "nmxksbckz4w",
-     "name": "Ponte Tancredo Neves - Sentido Argentina",
+     "name": "Puente Tancredo Neves - Sentido Argentina",
      "url": "https://video02.logicahost.com.br/portaldacidade/fozpontetancredoneves.stream/chunklist_w1092168057.m3u8",
      "type": "m3u8",
      "visible": true,
@@ -394,7 +394,7 @@
    ]
   }
  ],
- "updated": "2026-12-23T12:31:11.539Z",
+ "updated": "2026-12-23T12:36:42.834Z",
  "ads": [
   {
    "id": "admxiujo9i",
