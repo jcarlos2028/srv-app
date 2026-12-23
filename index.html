@@ -77,6 +77,10 @@ html[data-theme="dark"] .player { border-color:#232938; }
 .overlay .btn { border:1px solid rgba(255,255,255,.6); background:rgba(255,255,255,.12); color:#fff; padding:9px 18px; border-radius:999px; font-weight:700; font-size:14px; cursor:pointer; }
 .overlay .btn.play { width:64px; height:64px; padding:0; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.2); }
 .overlay .btn.play svg { fill:#fff; stroke:none; width:28px; height:28px; margin-left:3px; }
+.cast-btn { position:absolute; left:10px; top:10px; z-index:6; width:40px; height:40px; border:0; border-radius:50%; background:rgba(0,0,0,.62); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.cast-btn[hidden] { display:none; }
+.cast-btn svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.cast-btn.on { background:var(--accent, #2f6bff); }
 .mute-chip { position:absolute; right:10px; top:10px; z-index:5; border:0; background:rgba(0,0,0,.72); color:#fff; font-size:12px; font-weight:600; padding:7px 12px; border-radius:999px; cursor:pointer; }
 
 /* ── Botones ── */
@@ -211,6 +215,7 @@ html[data-theme="dark"] .drawer-head { background:#0a0c12; border-bottom:1px sol
     <section class="player poster-on" id="player">
       <video id="video" controls playsinline webkit-playsinline></video>
       <div class="poster" id="poster"><img id="poster-img" alt="Santa Rita Visión"></div>
+      <button class="cast-btn" id="cast-btn" type="button" hidden aria-label="Transmitir a TV"><svg viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><circle cx="2.5" cy="20" r=".8" fill="currentColor"/></svg></button>
       <button class="mute-chip" id="mute-chip" type="button" hidden data-i18n="unmute"></button>
       <div class="overlay" id="ov" hidden>
         <div class="spin" id="ov-spin"></div>
@@ -613,7 +618,8 @@ var I18N = {
     rConnecting: 'Conectando…', rLive: 'En vivo', rPaused: 'En pausa', rReconnecting: 'Reconectando…',
     rError: 'Sin conexión. Toca ▶ para reintentar', rPause: 'Pausar', rPlay: 'Reproducir', rStop: 'Detener',
     noSignal: 'Sin señal configurada', copied: 'Link copiado', shareText: 'Mira Santa Rita Visión y más canales en vivo',
-    waMsg: 'Hola Santa Rita Visión, quisiera hacer una consulta.', radioLive: 'Radio en vivo', tvLive: 'TV en vivo'
+    waMsg: 'Hola Santa Rita Visión, quisiera hacer una consulta.', radioLive: 'Radio en vivo', tvLive: 'TV en vivo',
+    cast: 'Transmitir a TV', castingTo: 'Transmitiendo a', castStop: 'Detener transmisión', castEnded: 'Transmisión finalizada', castNo: 'Este canal no se puede transmitir; se ve en el celular'
   },
   pt: {
     menuOpen: 'Abrir menu', menuClose: 'Fechar menu', share: 'Compartilhar', back: 'Voltar',
@@ -631,7 +637,8 @@ var I18N = {
     rConnecting: 'Conectando…', rLive: 'Ao vivo', rPaused: 'Em pausa', rReconnecting: 'Reconectando…',
     rError: 'Sem conexão. Toque em ▶ para tentar de novo', rPause: 'Pausar', rPlay: 'Reproduzir', rStop: 'Parar',
     noSignal: 'Sinal não configurado', copied: 'Link copiado', shareText: 'Assista à Santa Rita Visión e mais canais ao vivo',
-    waMsg: 'Olá Santa Rita Visión, gostaria de fazer uma consulta.', radioLive: 'Rádio ao vivo', tvLive: 'TV ao vivo'
+    waMsg: 'Olá Santa Rita Visión, gostaria de fazer uma consulta.', radioLive: 'Rádio ao vivo', tvLive: 'TV ao vivo',
+    cast: 'Transmitir para a TV', castingTo: 'Transmitindo para', castStop: 'Parar transmissão', castEnded: 'Transmissão encerrada', castNo: 'Este canal não pode ser transmitido; assista no celular'
   }
 };
 var MESES = {
@@ -809,7 +816,7 @@ function limpiar() {
   video.onplaying = video.onwaiting = video.onerror = null;
   video.pause(); video.removeAttribute('src'); video.load();
 }
-function tvDetener() { token++; limpiar(); tvOn = false; syncMute(); }
+function tvDetener() { token++; limpiar(); tvOn = false; syncMute(); if (typeof castCanal !== 'undefined' && castCanal) { castCanal = null; nat({ t: 'cast-pause' }); } }
 
 function intentarPlay(mi) {
   var p = video.play();
@@ -843,6 +850,7 @@ function reproducir(c, usarAlt) {
 
   // Canales que solo ofrecen página embebida
   if (it.type === 'iframe' || it.type === 'nosandbox' || (!/\.m3u8|\.mpd/i.test(url) && it.type !== 'm3u8')) {
+    if (castActivo()) { toast(t('castNo')); castCanal = null; } // las páginas embebidas no se pueden enviar al Chromecast
     video.style.display = 'none';
     var f = document.createElement('iframe');
     f.src = url; f.allowFullscreen = true; f.referrerPolicy = 'no-referrer';
@@ -854,6 +862,7 @@ function reproducir(c, usarAlt) {
   if (/\.mpd/i.test(url)) { falla(t('errDash')); return; }
   if (location.protocol === 'https:' && /^http:/i.test(url)) { falla(t('errHttp')); return; }
 
+  if (castActivo()) { clearTimeout(loadTimer); castCargar(c, url); return; } // Chromecast conectado: la señal se envía a la TV
   video.onplaying = function () { if (mi === token) { clearTimeout(loadTimer); poster(false); overlay('none'); } };
   video.onwaiting = function () { if (mi === token && !video.paused) overlay('loading', t('loading')); };
 
@@ -880,6 +889,33 @@ function reproducir(c, usarAlt) {
   }
 }
 function volverTV() { reproducir(ultimoTV || canalSRV); }
+
+/* ══════════════ Chromecast (solo en la app Android; el celular manda el link y la TV lo reproduce) ══════════════ */
+var castEstado = 'noDevicesAvailable', castNombre = '', castCanal = null;
+function castActivo() { return NATIVO && castEstado === 'connected'; }
+function castBoton() {
+  var b = $('#cast-btn'); if (!b) return;
+  b.hidden = !(NATIVO && castEstado !== 'noDevicesAvailable');
+  b.classList.toggle('on', castEstado === 'connected'); b.setAttribute('aria-label', t('cast'));
+}
+function castCargar(c, url) {
+  castCanal = c; tvOn = false; syncMute();
+  nat({ t: 'cast-load', url: url, title: c.show || c.label });
+  poster(true); overlay('info', t('castingTo') + ' ' + (castNombre || 'Chromecast') + ' — ' + c.label, t('castStop'), castDetener);
+}
+function castDetener() { nat({ t: 'cast-stop' }); }
+window.srvCast = function (m) {
+  if (!m) return;
+  var antes = castEstado; castEstado = m.s || 'noDevicesAvailable'; if (m.n) castNombre = m.n;
+  castBoton();
+  if (castEstado === 'connected' && antes !== 'connected') { // se conectó: si hay un canal viendo, pasa a la TV
+    if (tvOn && actual) reproducir(actual);
+  } else if (castEstado !== 'connected' && castEstado !== 'connecting' && castCanal) { // se desconectó
+    var c = castCanal; castCanal = null; ultimoTV = c; actual = c;
+    overlay('info', t('castEnded'), t('backToTv'), volverTV);
+  }
+};
+$('#cast-btn').addEventListener('click', function () { nat({ t: 'cast-dialog' }); });
 
 /* ══════════════ Radio (con pantalla bloqueada, controles del celular y reconexión) ══════════════ */
 var audio = $('#audio'), radioHls = null, radioToken = 0, radioDeseado = false, radioIntentos = 0, radioTimer = null;
@@ -1012,6 +1048,7 @@ document.addEventListener('visibilitychange', function () { // al volver a la ap
   if (!document.hidden && radioActual && radioDeseado && audio.paused) audio.play().catch(function () { radioFalla(radioToken); });
 });
 mediaSessionIniciar();
+if (NATIVO) nat({ t: 'cast-sync' }); // pide a la app el estado actual del Chromecast
 
 /* ══════════════ Fecha, clima y WhatsApp ══════════════ */
 function pintarFecha() {
