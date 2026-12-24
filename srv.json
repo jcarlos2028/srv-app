@@ -1,5 +1,5 @@
 {
- "version": 62,
+ "version": 63,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -87,7 +87,7 @@
     {
      "id": "nmxkra8i3ux",
      "name": "Telefuturo",
-     "url": "https://zn1tf.desdeparaguay.net/telefuturo/telefuturo_py_baja/playlist.m3u8?k=2242b71d6e1ddbe6281962d426a729c3d224d786f30d1b4c3c64c6fefef840fa&exp=19898067240",
+     "url": "https://zn1tf.desdeparaguay.net/telefuturo/telefuturo_py_alta/playlist.m3u8?k=0586c8cd64b40f4ba5d1c9cc6ec6d7da56ba0745ee4dd8e4160e87133e896f26&exp=1798131991",
      "type": "auto",
      "visible": true,
      "live": true
@@ -393,7 +393,7 @@
    ]
   }
  ],
- "updated": "2026-12-24T10:05:21.805Z",
+ "updated": "2026-12-24T17:10:30.575Z",
  "ads": [
   {
    "id": "admxiujo9i",
