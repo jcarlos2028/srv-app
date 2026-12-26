@@ -1,5 +1,5 @@
 {
- "version": 65,
+ "version": 66,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -219,6 +219,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy4napq22d",
+     "name": "TH+ SBT",
+     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -409,7 +417,7 @@
    ]
   }
  ],
- "updated": "2026-12-26T16:39:46.773Z",
+ "updated": "2026-12-26T16:40:33.637Z",
  "ads": [
   {
    "id": "admxiujo9i",
