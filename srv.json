@@ -1,5 +1,5 @@
 {
- "version": 69,
+ "version": 70,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -222,12 +222,11 @@
     },
     {
      "id": "nmy4napq22d",
-     "name": "TH+ SBT",
-     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8",
+     "name": "Unitel - Bolivia",
+     "url": "https://play.agenciastreaming.com:8081/uniteltv/tracks-v1a1/mono.m3u8",
      "type": "auto",
-     "visible": false,
-     "live": true,
-     "note": "no anda"
+     "visible": true,
+     "live": true
     },
     {
      "id": "nmy4nbp6nlg",
@@ -434,7 +433,7 @@
    ]
   }
  ],
- "updated": "2026-12-26T16:43:41.298Z",
+ "updated": "2026-12-26T17:38:02.717Z",
  "ads": [
   {
    "id": "admxiujo9i",
