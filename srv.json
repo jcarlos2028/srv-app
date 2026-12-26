@@ -1,5 +1,5 @@
 {
- "version": 64,
+ "version": 65,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -211,6 +211,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy4n9vq8st",
+     "name": "Loanding Tv",
+     "url": "https://stmv1.srvif.com/loadingtv/loadingtv/playlist.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -401,7 +409,7 @@
    ]
   }
  ],
- "updated": "2026-12-26T16:39:02.460Z",
+ "updated": "2026-12-26T16:39:46.773Z",
  "ads": [
   {
    "id": "admxiujo9i",
