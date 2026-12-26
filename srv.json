@@ -1,5 +1,5 @@
 {
- "version": 70,
+ "version": 71,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -243,6 +243,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy4pe0eysl",
+     "name": "Las Estrellas",
+     "url": "https://channel01-onlymex.akamaized.net/hls/live/2022749/event01/index_3.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -433,7 +441,7 @@
    ]
   }
  ],
- "updated": "2026-12-26T17:38:02.717Z",
+ "updated": "2026-12-26T17:38:53.333Z",
  "ads": [
   {
    "id": "admxiujo9i",
