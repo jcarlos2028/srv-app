@@ -129,6 +129,15 @@ html[data-theme="dark"] .player { border-color:#232938; }
 .ad-x { position:absolute; top:4px; right:6px; width:24px; height:24px; border:0; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; font-size:14px; line-height:24px; cursor:pointer; display:grid; place-items:center; }
 .ad-tag { position:absolute; left:6px; top:4px; font-size:9px; letter-spacing:.08em; text-transform:uppercase; background:rgba(0,0,0,.5); color:#fff; padding:1px 6px; border-radius:6px; pointer-events:none; }
 @keyframes adIn { from { transform:translate(-50%,100%); } to { transform:translate(-50%,0); } }
+.upd { position:fixed; inset:0; z-index:90; background:rgba(2,8,40,.82); display:flex; align-items:center; justify-content:center; padding:24px; }
+.upd-card { background:#0a1a5c; color:#fff; border:1px solid rgba(255,255,255,.2); border-radius:18px; padding:22px 20px; max-width:380px; width:100%; text-align:center; }
+.upd-card h2 { margin:0 0 8px; font-size:19px; }
+.upd-card p { margin:0 0 8px; font-size:14px; line-height:1.4; }
+.upd-card .upd-n { opacity:.85; font-size:13px; white-space:pre-line; }
+.upd-row { display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+.upd-row button { border:0; border-radius:999px; padding:12px 20px; font-size:15px; font-weight:700; cursor:pointer; }
+.upd-go { background:#fff; color:#02155a; } .upd-no { background:rgba(255,255,255,.14); color:#fff; }
+.upd-row button:focus { outline:3px solid #7fb0ff; }
 .toast { position:fixed; left:50%; bottom:calc(var(--ad) + env(safe-area-inset-bottom) + 18px); transform:translate(-50%,12px); background:rgba(10,12,18,.92); color:#fff; font-size:13px; padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60; max-width:90vw; text-align:center; }
 .toast.show { opacity:1; transform:translate(-50%,0); }
 
@@ -619,7 +628,7 @@ var I18N = {
     rError: 'Sin conexión. Toca ▶ para reintentar', rPause: 'Pausar', rPlay: 'Reproducir', rStop: 'Detener',
     noSignal: 'Sin señal configurada', copied: 'Link copiado', shareText: 'Mira Santa Rita Visión y más canales en vivo',
     waMsg: 'Hola Santa Rita Visión, quisiera hacer una consulta.', radioLive: 'Radio en vivo', tvLive: 'TV en vivo',
-    cast: 'Transmitir a TV', castBuscando: 'Buscando Chromecast en tu WiFi…', castingTo: 'Transmitiendo a', castStop: 'Detener transmisión', castEnded: 'Transmisión finalizada', castNo: 'Este canal no se puede transmitir; se ve en el celular'
+    cast: 'Transmitir a TV', updTitle: 'Nueva versión disponible', updVer: 'Versión {v} (tienes la {c})', updNow: 'Actualizar', updLater: 'Después', updForced: 'Debes actualizar para seguir usando la app.', castBuscando: 'Buscando Chromecast en tu WiFi…', castingTo: 'Transmitiendo a', castStop: 'Detener transmisión', castEnded: 'Transmisión finalizada', castNo: 'Este canal no se puede transmitir; se ve en el celular'
   },
   pt: {
     menuOpen: 'Abrir menu', menuClose: 'Fechar menu', share: 'Compartilhar', back: 'Voltar',
@@ -638,7 +647,7 @@ var I18N = {
     rError: 'Sem conexão. Toque em ▶ para tentar de novo', rPause: 'Pausar', rPlay: 'Reproduzir', rStop: 'Parar',
     noSignal: 'Sinal não configurado', copied: 'Link copiado', shareText: 'Assista à Santa Rita Visión e mais canais ao vivo',
     waMsg: 'Olá Santa Rita Visión, gostaria de fazer uma consulta.', radioLive: 'Rádio ao vivo', tvLive: 'TV ao vivo',
-    cast: 'Transmitir para a TV', castBuscando: 'Procurando Chromecast no seu WiFi…', castingTo: 'Transmitindo para', castStop: 'Parar transmissão', castEnded: 'Transmissão encerrada', castNo: 'Este canal não pode ser transmitido; assista no celular'
+    cast: 'Transmitir para a TV', updTitle: 'Nova versão disponível', updVer: 'Versão {v} (você tem a {c})', updNow: 'Atualizar', updLater: 'Depois', updForced: 'Você precisa atualizar para continuar usando o app.', castBuscando: 'Procurando Chromecast no seu WiFi…', castingTo: 'Transmitindo para', castStop: 'Parar transmissão', castEnded: 'Transmissão encerrada', castNo: 'Este canal não pode ser transmitido; assista no celular'
   }
 };
 var MESES = {
@@ -682,6 +691,32 @@ function aplicarConfig(cfg) {
   }
   $('#info-wa').href = waLink(); $('#m-wa').href = waLink(); pintarRedes();
 }
+/* ══════════════ Aviso de nueva versión (solo en el APK de Downloader; Google Play se actualiza sola) ══════════════ */
+function vnum(v) { return String(v || '').split('.').map(function (n) { return parseInt(n, 10) || 0; }); }
+function vMayor(a, b) { a = vnum(a); b = vnum(b); for (var i = 0; i < 3; i++) { if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0); } return false; }
+function aplicarActualizacion(u) {
+  if (window.SRV_CANAL !== 'apk' || !window.SRV_VERSION || !u || !u.version || !u.apk || $('#upd')) return;
+  if (!vMayor(u.version, window.SRV_VERSION)) return;
+  var oblig = !!u.obligatoria;
+  if (!oblig) { try { var sv = JSON.parse(localStorage.getItem('srv_upd') || '{}'); if (sv.v === u.version && Date.now() - sv.t < 864e5) return; } catch (e) {} }
+  var d = document.createElement('div'); d.className = 'upd'; d.id = 'upd'; d.setAttribute('role', 'dialog');
+  var c = document.createElement('div'); c.className = 'upd-card';
+  var h = document.createElement('h2'); h.textContent = t('updTitle'); c.appendChild(h);
+  var p1 = document.createElement('p'); p1.textContent = t('updVer').replace('{v}', u.version).replace('{c}', window.SRV_VERSION); c.appendChild(p1);
+  [u.notas, u.mensaje].forEach(function (tx) { if (tx) { var q = document.createElement('p'); q.className = 'upd-n'; q.textContent = tx; c.appendChild(q); } });
+  if (oblig) { var o = document.createElement('p'); o.className = 'upd-n'; o.textContent = t('updForced'); c.appendChild(o); }
+  var row = document.createElement('div'); row.className = 'upd-row';
+  var go = document.createElement('button'); go.type = 'button'; go.className = 'upd-go'; go.textContent = t('updNow');
+  go.onclick = function () { window.location.href = u.apk; };
+  row.appendChild(go);
+  if (!oblig) {
+    var no = document.createElement('button'); no.type = 'button'; no.className = 'upd-no'; no.textContent = t('updLater');
+    no.onclick = function () { try { localStorage.setItem('srv_upd', JSON.stringify({ v: u.version, t: Date.now() })); } catch (e) {} d.remove(); };
+    row.appendChild(no);
+  }
+  c.appendChild(row); d.appendChild(c); document.body.appendChild(d);
+  try { go.focus(); } catch (e) {}
+}
 function aplicarCatalogo(cat) {
   var tv = [], rad = [], cam = [];
   cat.groups.forEach(function (g) {
@@ -695,6 +730,7 @@ function aplicarCatalogo(cat) {
   renderCanales(); renderRadios(); renderCamaras();
   aplicarConfig(cat.config);
   aplicarAds(cat.ads);
+  aplicarActualizacion(cat.app);
 }
 function descargarCatalogo() {
   // Timeout con Promise.race (sin AbortController: algunos visores embebidos no pueden clonar la señal)
