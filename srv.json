@@ -1,5 +1,5 @@
 {
- "version": 71,
+ "version": 72,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -251,6 +251,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy4pqiizhp",
+     "name": "Tv Brasil 2",
+     "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -441,7 +449,7 @@
    ]
   }
  ],
- "updated": "2026-12-26T17:38:53.333Z",
+ "updated": "2026-12-26T17:48:56.817Z",
  "ads": [
   {
    "id": "admxiujo9i",
