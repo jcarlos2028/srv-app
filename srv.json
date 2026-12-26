@@ -1,5 +1,5 @@
 {
- "version": 63,
+ "version": 64,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -203,6 +203,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy4n8xgh6f",
+     "name": "Vintage TV",
+     "url": "https://video01.brascast.com/rogerio7271/rogerio7271/playlist.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -393,7 +401,7 @@
    ]
   }
  ],
- "updated": "2026-12-24T17:10:30.575Z",
+ "updated": "2026-12-26T16:39:02.460Z",
  "ads": [
   {
    "id": "admxiujo9i",
