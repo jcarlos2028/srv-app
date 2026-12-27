@@ -1,5 +1,5 @@
 {
- "version": 86,
+ "version": 87,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -299,6 +299,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy5rv12ggy",
+     "name": "Power Rangers- BR",
+     "url": "https://www.youtube.com/channel/UCE3_4WG166NcyQPcRtgGWkQ",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -497,7 +505,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T11:35:22.535Z",
+ "updated": "2026-12-27T11:36:02.029Z",
  "ads": [
   {
    "id": "admxiujo9i",
