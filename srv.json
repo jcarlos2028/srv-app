@@ -1,5 +1,5 @@
 {
- "version": 87,
+ "version": 88,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -79,7 +79,7 @@
     {
      "id": "nmxkra8i3ux",
      "name": "Telefuturo",
-     "url": "Http://158.172.217.18:8000/play/a0ns/index.m3u8",
+     "url": "https://zn1tf.desdeparaguay.net/telefuturo/telefuturo_py_baja/playlist.m3u8?k=d22c35f60bb99fe690be337f21fc1134ffdc575f545d70e35aa7876747d51d75&exp=1798371409",
      "type": "auto",
      "visible": true,
      "live": true
@@ -505,7 +505,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T11:36:02.029Z",
+ "updated": "2026-12-27T11:37:49.233Z",
  "ads": [
   {
    "id": "admxiujo9i",
