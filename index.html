@@ -183,6 +183,34 @@ html[data-theme="dark"] .drawer-head { background:#0a0c12; border-bottom:1px sol
 @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
 @keyframes load { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+/* ── Pantallas anchas (TV, tablet o celular girado): video a la izquierda, menú a la derecha ── */
+.fs-btn { position:absolute; right:10px; bottom:10px; z-index:6; width:44px; height:44px; border:0; border-radius:12px; background:rgba(0,0,0,.62); color:#fff; display:none; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.fs-btn svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.player.fs { position:fixed; inset:0; z-index:40; margin:0; aspect-ratio:auto; border:0; border-radius:0; box-shadow:none; }
+.player.fs video { object-fit:contain; }
+body.fs-on { overflow:hidden; }
+@media (min-width:700px) and (min-aspect-ratio:5/4) {
+  .app { max-width:none; padding-left:clamp(16px,3vw,48px); padding-right:clamp(16px,3vw,48px); }
+  main { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr); gap:24px; align-items:start; }
+  .player { grid-column:1; grid-row:1; margin:0; position:sticky; top:calc(var(--hdr) + 10px); }
+  .player.fs { position:fixed; top:0; }
+  .view { grid-column:2; grid-row:1; padding-top:0; max-height:calc(100vh - var(--hdr) - var(--ad) - 28px); overflow-y:auto; padding-right:8px; }
+  .stack, .grid, .list { padding:0; }
+  .infocard { margin:18px 0 0; }
+  .fs-btn { display:flex; }
+}
+/* ── Modo TV (control remoto): letras y botones más grandes, foco bien visible ── */
+html.tv :focus-visible { outline:4px solid #fff; outline-offset:3px; }
+html.tv .ch, html.tv .rad { min-height:64px; font-size:19px; }
+html.tv .grid .ch { font-size:17px; min-height:62px; }
+html.tv .title { font-size:22px; }
+html.tv .icon-btn { width:56px; height:56px; }
+html.tv .ch:focus-visible, html.tv .icon-btn:focus-visible, html.tv .rb-btn:focus-visible { background:var(--accent); color:#fff; transform:scale(1.03); }
+html.tv .fs-btn { display:flex; width:56px; height:56px; }
+html.tv .fs-btn:focus-visible { background:var(--accent); }
+html.tv .cast-btn, html.tv .mute-chip { display:none !important; }
+html.tv .info-date, html.tv .info-temp, html.tv .info-wa { font-size:16px; }
 </style>
 </head>
 <body>
@@ -225,6 +253,7 @@ html[data-theme="dark"] .drawer-head { background:#0a0c12; border-bottom:1px sol
       <video id="video" controls playsinline webkit-playsinline></video>
       <div class="poster" id="poster"><img id="poster-img" alt="Santa Rita Visión"></div>
       <button class="cast-btn" id="cast-btn" type="button" hidden aria-label="Transmitir a TV"><svg viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><circle cx="2.5" cy="20" r=".8" fill="currentColor"/></svg></button>
+      <button class="fs-btn" id="fs-btn" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="mute-chip" id="mute-chip" type="button" hidden data-i18n="unmute"></button>
       <div class="overlay" id="ov" hidden>
         <div class="spin" id="ov-spin"></div>
@@ -807,6 +836,7 @@ function mostrarVista(v) {
   ['home', 'canales', 'radios', 'camaras'].forEach(function (n) { $('#view-' + n).hidden = (n !== v); });
   $('#btn-menu').hidden = (v !== 'home'); $('#btn-back').hidden = (v === 'home');
   $('#title').textContent = v === 'home' ? 'Santa Rita Visión' : t(v === 'canales' ? 'moreCh' : v === 'radios' ? 'moreRad' : 'moreCam');
+  if (window.__esTV) setTimeout(function () { var f = document.querySelector('#view-' + v + ' .ch, #view-' + v + ' button'); if (f && !playerBox.classList.contains('fs')) try { f.focus(); } catch (e) {} }, 60);
 }
 function irA(v) { try { history.pushState({ v: v }, ''); } catch (e) { histOK = false; } mostrarVista(v); }
 function volver() {
@@ -818,6 +848,7 @@ function volver() {
 try { history.replaceState({ v: 'home' }, ''); } catch (e) { histOK = false; }
 window.addEventListener('popstate', function (e) {
   var s = e.state || { v: 'home' };
+  if (playerBox.classList.contains('fs') && !s.fs) { playerBox.classList.remove('fs'); document.body.classList.remove('fs-on'); }
   if (drawerOpen && !s.drawer) cerrarMenuUI();
   mostrarVista(s.v || 'home');
 });
@@ -899,6 +930,7 @@ function reproducir(c, usarAlt) {
   if (location.protocol === 'https:' && /^http:/i.test(url)) { falla(t('errHttp')); return; }
 
   if (castActivo()) { clearTimeout(loadTimer); castCargar(c, url); return; } // Chromecast conectado: la señal se envía a la TV
+  if (window.__esTV) fsToggle(true); // en la TV el canal se abre a pantalla completa (atrás vuelve al menú)
   video.onplaying = function () { if (mi === token) { clearTimeout(loadTimer); poster(false); overlay('none'); } };
   video.onwaiting = function () { if (mi === token && !video.paused) overlay('loading', t('loading')); };
 
@@ -931,7 +963,7 @@ var castEstado = 'noDevicesAvailable', castNombre = '', castCanal = null;
 function castActivo() { return NATIVO && castEstado === 'connected'; }
 function castBoton() {
   var b = $('#cast-btn'); if (!b) return;
-  b.hidden = !NATIVO; // siempre visible en la app: al tocarlo la lista de dispositivos hace su propia búsqueda
+  b.hidden = !NATIVO || !!window.__esTV; // siempre visible en la app: al tocarlo la lista de dispositivos hace su propia búsqueda
   b.classList.toggle('on', castEstado === 'connected'); b.setAttribute('aria-label', t('cast'));
 }
 function castCargar(c, url) {
@@ -1088,6 +1120,56 @@ document.addEventListener('visibilitychange', function () { // al volver a la ap
 });
 mediaSessionIniciar();
 castBoton();
+/* ══════════════ Modo TV: control remoto, pantalla completa y foco ══════════════ */
+var ES_TV = !!(window.SRV_TV || (NATIVO && navigator.maxTouchPoints === 0 && Math.max(window.innerWidth, window.innerHeight) >= 900));
+window.__esTV = ES_TV;
+function fsToggle(on) {
+  var is = playerBox.classList.contains('fs'); if (on === undefined) on = !is; if (on === is) return;
+  if (on) {
+    playerBox.classList.add('fs'); document.body.classList.add('fs-on');
+    try { history.pushState({ v: vista, fs: 1 }, ''); } catch (e) {}
+    try { $('#fs-btn').focus(); } catch (e) {}
+  } else {
+    playerBox.classList.remove('fs'); document.body.classList.remove('fs-on');
+    try { if (history.state && history.state.fs) history.back(); } catch (e) {}
+  }
+}
+$('#fs-btn').addEventListener('click', function () { fsToggle(); });
+function navegarTV(e) {
+  var dir = { ArrowUp: 'u', ArrowDown: 'd', ArrowLeft: 'l', ArrowRight: 'r' }[e.key]; if (!dir) return;
+  var act = document.activeElement;
+  if (act && /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName)) return;
+  var raiz = document.getElementById('upd') || (playerBox.classList.contains('fs') ? playerBox : (drawerOpen ? document.getElementById('drawer') : document.body));
+  var els = [].slice.call(raiz.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])')).filter(function (x) {
+    if (x.disabled || x.closest('[hidden]') || x.tagName === 'VIDEO') return false;
+    var cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    var r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0;
+  });
+  if (!els.length) return;
+  if (!act || act === document.body || els.indexOf(act) < 0) { els[0].focus(); e.preventDefault(); return; }
+  var a = act.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, best = null, bs = 1e9;
+  els.forEach(function (x) {
+    if (x === act) return;
+    var r = x.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = cx - ax, dy = cy - ay, p, q;
+    if (dir === 'u') { if (dy > -4) return; p = -dy; q = Math.abs(dx); }
+    else if (dir === 'd') { if (dy < 4) return; p = dy; q = Math.abs(dx); }
+    else if (dir === 'l') { if (dx > -4) return; p = -dx; q = Math.abs(dy); }
+    else { if (dx < 4) return; p = dx; q = Math.abs(dy); }
+    var sc = p + 3 * q; if (sc < bs) { bs = sc; best = x; }
+  });
+  if (best) { best.focus(); e.preventDefault(); }
+}
+function activarTV() {
+  if (window.__esTV) return; window.__esTV = true;
+  document.documentElement.classList.add('tv'); castBoton();
+}
+if (ES_TV) { activarTV(); try { $('#b-srvtv').focus(); } catch (e) {} }
+/* Si llega una tecla del control remoto (flechas/OK), se activa el modo TV aunque Android no avise que es una TV */
+if (NATIVO) document.addEventListener('keydown', function (e) {
+  if (/^(Arrow(Up|Down|Left|Right)|Enter)$/.test(e.key)) activarTV();
+  if (window.__esTV) navegarTV(e);
+}, true);
+
 if (NATIVO) nat({ t: 'cast-sync' }); // pide a la app el estado actual del Chromecast
 
 /* ══════════════ Fecha, clima y WhatsApp ══════════════ */
