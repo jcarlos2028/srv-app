@@ -1,5 +1,5 @@
 {
- "version": 82,
+ "version": 83,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -275,6 +275,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy58ugdyhp",
+     "name": "Globovision",
+     "url": "https://www.youtube.com/channel/UC0nGYg5JpX7tIeQw_-DQTLw",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -473,7 +481,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T02:42:35.470Z",
+ "updated": "2026-12-27T02:43:35.993Z",
  "ads": [
   {
    "id": "admxiujo9i",
