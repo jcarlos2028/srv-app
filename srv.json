@@ -1,5 +1,5 @@
 {
- "version": 72,
+ "version": 73,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -449,7 +449,7 @@
    ]
   }
  ],
- "updated": "2026-12-26T17:48:56.817Z",
+ "updated": "2026-12-27T01:27:32.692Z",
  "ads": [
   {
    "id": "admxiujo9i",
@@ -458,5 +458,11 @@
    "link": "https://contarapido.netlify.app/#inicio",
    "active": true
   }
- ]
+ ],
+ "app": {
+  "version": "1.3.1",
+  "notas": "Mejoras y estabilidad",
+  "obligatoria": true,
+  "apk": "https://github.com/jcarlos2028/srv-app/releases/latest/dowload/srv.apk"
+ }
 }
