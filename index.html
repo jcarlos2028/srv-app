@@ -138,6 +138,11 @@ html[data-theme="dark"] .player { border-color:#232938; }
 .upd-row button { border:0; border-radius:999px; padding:12px 20px; font-size:15px; font-weight:700; cursor:pointer; }
 .upd-go { background:#fff; color:#02155a; } .upd-no { background:rgba(255,255,255,.14); color:#fff; }
 .upd-row button:focus { outline:3px solid #7fb0ff; }
+.qr-img { width:min(62vmin,260px); height:min(62vmin,260px); margin:12px auto 6px; background:#fff; border-radius:14px; padding:6px; display:block; }
+.qr-img svg { width:100%; height:100%; display:block; }
+html.tv .qr-img { width:min(50vmin,380px); height:min(50vmin,380px); }
+html.tv .upd-card { max-width:560px; } html.tv .upd-card h2 { font-size:26px; } html.tv .upd-card p { font-size:19px; }
+html.tv .upd-row button { font-size:20px; padding:14px 26px; } html.tv .upd-row button:focus { background:#2f6bff; color:#fff; outline:4px solid #fff; }
 .toast { position:fixed; left:50%; bottom:calc(var(--ad) + env(safe-area-inset-bottom) + 18px); transform:translate(-50%,12px); background:rgba(10,12,18,.92); color:#fff; font-size:13px; padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60; max-width:90vw; text-align:center; }
 .toast.show { opacity:1; transform:translate(-50%,0); }
 
@@ -361,7 +366,7 @@ html.tv .info-date, html.tv .info-temp, html.tv .info-wa { font-size:16px; }
     <h3 data-i18n="app"></h3>
     <button class="m-item" id="m-share" type="button">
       <span class="chip" style="background:#2f6bff"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
-      <span data-i18n="shareApp"></span>
+      <span id="m-share-t" data-i18n="shareApp"></span>
     </button>
   </div>
   <div class="drawer-foot">© Derechos reservados 2026 — @jcarlos2028</div>
@@ -646,7 +651,7 @@ var I18N = {
     srvTv: 'SRV TV', srvRadio: 'SRV Radio', srvCam: 'SRV Cámaras', moreCh: 'Más canales', moreRad: 'Más radios', moreCam: 'Más cámaras',
     soon: 'Próximamente', soonToast: '{n} estará disponible muy pronto',
     follow: 'Síguenos', contact: 'Contacto', waChannel: 'WhatsApp del canal', language: 'Idioma', appearance: 'Apariencia',
-    themeDef: 'Predeterminado', themeDark: 'Oscuro', app: 'App', shareApp: 'Compartir la app',
+    themeDef: 'Predeterminado', themeDark: 'Oscuro', app: 'App', shareApp: 'Compartir la app', qrMenu: 'Descargar la app (QR)', qrTitle: 'Descarga la app', qrText: 'Escanea el código con la cámara del celular para descargar la app.', qrCode: 'En Downloader (TV): código 1116987', qrShare: 'Compartir enlace', qrClose: 'Cerrar',
     infoWa: 'Contáctanos en WhatsApp', adClose: 'Cerrar publicidad', enter: 'Toca para entrar',
     connecting: 'Conectando…', loading: 'Cargando…', errSignal: 'Señal no disponible por el momento.',
     errTimeout: 'La señal tarda demasiado en responder.', errLink: 'El link de este canal no es válido.',
@@ -665,7 +670,7 @@ var I18N = {
     srvTv: 'SRV TV', srvRadio: 'SRV Rádio', srvCam: 'SRV Câmeras', moreCh: 'Mais canais', moreRad: 'Mais rádios', moreCam: 'Mais câmeras',
     soon: 'Em breve', soonToast: '{n} estará disponível em breve',
     follow: 'Siga-nos', contact: 'Contato', waChannel: 'WhatsApp do canal', language: 'Idioma', appearance: 'Aparência',
-    themeDef: 'Padrão', themeDark: 'Escuro', app: 'App', shareApp: 'Compartilhar o app',
+    themeDef: 'Padrão', themeDark: 'Escuro', app: 'App', shareApp: 'Compartilhar o app', qrMenu: 'Baixar o app (QR)', qrTitle: 'Baixe o app', qrText: 'Escaneie o código com a câmera do celular para baixar o app.', qrCode: 'No Downloader (TV): código 1116987', qrShare: 'Compartilhar link', qrClose: 'Fechar',
     infoWa: 'Fale conosco no WhatsApp', adClose: 'Fechar publicidade', enter: 'Toque para entrar',
     connecting: 'Conectando…', loading: 'Carregando…', errSignal: 'Sinal indisponível no momento.',
     errTimeout: 'O sinal demora muito para responder.', errLink: 'O link deste canal não é válido.',
@@ -848,6 +853,7 @@ function volver() {
 try { history.replaceState({ v: 'home' }, ''); } catch (e) { histOK = false; }
 window.addEventListener('popstate', function (e) {
   var s = e.state || { v: 'home' };
+  if (document.getElementById('qrbox') && !s.qr) cerrarQRUI();
   if (playerBox.classList.contains('fs') && !s.fs) { playerBox.classList.remove('fs'); document.body.classList.remove('fs-on'); }
   if (drawerOpen && !s.drawer) cerrarMenuUI();
   mostrarVista(s.v || 'home');
@@ -1139,7 +1145,7 @@ function navegarTV(e) {
   var dir = { ArrowUp: 'u', ArrowDown: 'd', ArrowLeft: 'l', ArrowRight: 'r' }[e.key]; if (!dir) return;
   var act = document.activeElement;
   if (act && /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName)) return;
-  var raiz = document.getElementById('upd') || (playerBox.classList.contains('fs') ? playerBox : (drawerOpen ? document.getElementById('drawer') : document.body));
+  var raiz = document.getElementById('qrbox') || document.getElementById('upd') || (playerBox.classList.contains('fs') ? playerBox : (drawerOpen ? document.getElementById('drawer') : document.body));
   var els = [].slice.call(raiz.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])')).filter(function (x) {
     if (x.disabled || x.closest('[hidden]') || x.tagName === 'VIDEO') return false;
     var cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden') return false;
@@ -1151,11 +1157,12 @@ function navegarTV(e) {
   els.forEach(function (x) {
     if (x === act) return;
     var r = x.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = cx - ax, dy = cy - ay, p, q;
-    if (dir === 'u') { if (dy > -4) return; p = -dy; q = Math.abs(dx); }
-    else if (dir === 'd') { if (dy < 4) return; p = dy; q = Math.abs(dx); }
-    else if (dir === 'l') { if (dx > -4) return; p = -dx; q = Math.abs(dy); }
-    else { if (dx < 4) return; p = dx; q = Math.abs(dy); }
-    var sc = p + 3 * q; if (sc < bs) { bs = sc; best = x; }
+    var gx = Math.max(0, r.left - a.right, a.left - r.right), gy = Math.max(0, r.top - a.bottom, a.top - r.bottom);
+    if (dir === 'u') { if (dy > -4) return; p = -dy; q = 3 * gx + 0.05 * Math.abs(dx); }
+    else if (dir === 'd') { if (dy < 4) return; p = dy; q = 3 * gx + 0.05 * Math.abs(dx); }
+    else if (dir === 'l') { if (dx > -4) return; p = -dx; q = 3 * gy + 0.05 * Math.abs(dy); }
+    else { if (dx < 4) return; p = dx; q = 3 * gy + 0.05 * Math.abs(dy); }
+    var sc = p + q; if (sc < bs) { bs = sc; best = x; }
   });
   if (best) { best.focus(); e.preventDefault(); }
 }
@@ -1277,14 +1284,37 @@ function pintarRedes() {
 }
 
 /* ══════════════ Compartir ══════════════ */
-function compartir() {
+function compartirEnlace() {
   var data = { title: 'Santa Rita Visión', text: t('shareText'), url: location.href.split('#')[0] };
   if (navigator.share) { navigator.share(data).catch(function () {}); return; }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data.url).then(function () { toast(t('copied')); }, function () { toast(data.url); });
   else toast(data.url);
 }
+var QR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#02155a" d="M2 2.5h7m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m1 0h3m3 0h7m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h4m2 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m1 0h2m2 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h2m2 0h2m1 0h1m4 0h1m1 0h4m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m2 0h2m1 0h1m4 0h4m-29 1h1m2 0h6m3 0h1m1 0h1m4 0h1m3 0h1m2 0h1m2 0h1m2 0h1m1 0h3m-37 1h2m2 0h2m2 0h1m1 0h1m3 0h1m1 0h3m3 0h2m1 0h3m3 0h2m1 0h2m-36 1h8m3 0h2m2 0h3m1 0h2m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-36 1h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m1 0h4m-36 1h1m2 0h4m4 0h1m2 0h2m5 0h3m3 0h1m1 0h2m1 0h1m2 0h1m-35 1h4m1 0h1m1 0h1m1 0h6m1 0h1m3 0h2m2 0h2m4 0h2m1 0h1m-35 1h1m1 0h1m2 0h1m1 0h1m3 0h4m2 0h5m1 0h7m1 0h5m-36 1h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h2m2 0h2m1 0h6m1 0h4m-36 1h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m3 0h2m1 0h1m1 0h1m2 0h2m2 0h3m-37 1h1m3 0h1m2 0h2m2 0h1m2 0h1m2 0h1m7 0h1m1 0h1m3 0h1m1 0h2m-34 1h1m4 0h3m7 0h4m2 0h2m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m-36 1h1m1 0h2m2 0h1m2 0h2m1 0h4m2 0h2m2 0h3m2 0h6m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m4 0h6m-30 1h3m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h8m2 0h1m2 0h1m5 0h1m1 0h1m1 0h1m1 0h5m1 0h1m2 0h1m-37 1h2m5 0h2m2 0h1m3 0h2m1 0h3m1 0h3m1 0h1m4 0h4m1 0h1m-35 1h2m1 0h2m3 0h4m1 0h1m1 0h1m2 0h1m2 0h1m3 0h2m1 0h2m4 0h1m-37 1h1m2 0h1m1 0h1m1 0h2m9 0h2m3 0h1m2 0h4m2 0h1m-33 1h4m2 0h1m4 0h2m1 0h2m2 0h1m2 0h2m3 0h2m1 0h3m3 0h2m-37 1h1m7 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m3 0h1m2 0h2m2 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h2m3 0h2m2 0h7m1 0h1m-29 1h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m3 0h1m1 0h2m-36 1h7m1 0h1m4 0h1m1 0h1m1 0h4m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h2m4 0h3m2 0h2m1 0h4m1 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m2 0h2m1 0h1m1 0h7m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m6 0h1m1 0h5m1 0h3m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h7m2 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m2 0h2m1 0h1m1 0h2m1 0h2m3 0h2m6 0h1m1 0h5m-37 1h7m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m2 0h3m2 0h5m1 0h1m2 0h1"/></svg>';
+function cerrarQRUI() { var q = document.getElementById('qrbox'); if (q) q.remove(); if (window.__qrFoco) try { window.__qrFoco.focus(); } catch (e) {} }
+function cerrarQR() { cerrarQRUI(); try { if (history.state && history.state.qr) history.back(); } catch (e) {} }
+function abrirQR() {
+  if (document.getElementById('qrbox')) return;
+  window.__qrFoco = document.activeElement;
+  var d = document.createElement('div'); d.className = 'upd'; d.id = 'qrbox'; d.setAttribute('role', 'dialog');
+  var c = document.createElement('div'); c.className = 'upd-card';
+  var h = document.createElement('h2'); h.textContent = t('qrTitle'); c.appendChild(h);
+  var p = document.createElement('p'); p.className = 'upd-n'; p.textContent = t('qrText'); c.appendChild(p);
+  var im = document.createElement('div'); im.className = 'qr-img'; im.innerHTML = QR_SVG; c.appendChild(im);
+  var p2 = document.createElement('p'); p2.className = 'upd-n'; p2.textContent = t('qrCode'); c.appendChild(p2);
+  var row = document.createElement('div'); row.className = 'upd-row';
+  var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'upd-go'; ok.textContent = t('qrClose'); ok.onclick = cerrarQR; row.appendChild(ok);
+  if (!window.__esTV) { var sh = document.createElement('button'); sh.type = 'button'; sh.className = 'upd-no'; sh.textContent = t('qrShare'); sh.onclick = compartirEnlace; row.appendChild(sh); }
+  c.appendChild(row); d.appendChild(c);
+  d.addEventListener('click', function (e) { if (e.target === d) cerrarQR(); });
+  document.body.appendChild(d); try { history.pushState({ v: vista, qr: 1 }, ''); } catch (e) {} try { ok.focus(); } catch (e) {}
+}
+/* En la app de Play Store no se ofrece el QR del APK (política de Google): se mantiene "Compartir" */
+function compartir() { if (window.SRV_CANAL === 'play') compartirEnlace(); else abrirQR(); }
+if (window.SRV_CANAL === 'play') { /* menú: texto original */ } else { var _mt = document.getElementById('m-share-t'); if (_mt) _mt.setAttribute('data-i18n', 'qrMenu'); }
 $('#btn-share').addEventListener('click', compartir);
 $('#m-share').addEventListener('click', compartir);
+if (window.SRV_CANAL !== 'play') { var _mt2 = document.getElementById('m-share-t'); if (_mt2) _mt2.textContent = t('qrMenu'); }
 
 /* ══════════════ Arranque ══════════════ */
 var temaInicial = document.documentElement.getAttribute('data-theme') || 'default';
