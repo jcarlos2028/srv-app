@@ -1,5 +1,5 @@
 {
- "version": 76,
+ "version": 77,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -77,17 +77,17 @@
      "live": true
     },
     {
-     "id": "nmxkb586j2t",
-     "name": "Mega Tv",
-     "url": "https://www.desde-paraguay.com/mega.m3u8",
+     "id": "nmxkra8i3ux",
+     "name": "Telefuturo",
+     "url": "https://zn1tf.desdeparaguay.net/telefuturo/telefuturo_py_alta/playlist.m3u8?k=b9cdf7967681463849668d095e558958f4c1d4101dd264b00979df6738f7906c&exp=1798336833",
      "type": "auto",
      "visible": true,
      "live": true
     },
     {
-     "id": "nmxkra8i3ux",
-     "name": "Telefuturo",
-     "url": "https://zn1tf.desdeparaguay.net/telefuturo/telefuturo_py_alta/playlist.m3u8?k=b9cdf7967681463849668d095e558958f4c1d4101dd264b00979df6738f7906c&exp=1798336833",
+     "id": "nmxkb586j2t",
+     "name": "Mega Tv",
+     "url": "https://www.desde-paraguay.com/mega.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -449,7 +449,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T02:03:22.507Z",
+ "updated": "2026-12-27T02:05:37.625Z",
  "ads": [
   {
    "id": "admxiujo9i",
