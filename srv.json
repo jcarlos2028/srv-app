@@ -1,5 +1,5 @@
 {
- "version": 85,
+ "version": 86,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -291,6 +291,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy5ru6qjzi",
+     "name": "CNN en Español",
+     "url": "https://amg00803-cnnfast-amg00803c3-lg-es-5477.playouts.now.amagi.tv/playlist1080p.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -489,7 +497,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T10:09:16.500Z",
+ "updated": "2026-12-27T11:35:22.535Z",
  "ads": [
   {
    "id": "admxiujo9i",
