@@ -866,6 +866,14 @@ $('#b-more-cam').addEventListener('click', function () { irA('camaras'); });
 /* ══════════════ Reproductor de TV ══════════════ */
 var video = $('#video'), ov = $('#ov'), hls = null, token = 0, loadTimer = null, playerBox = $('#player');
 
+function ytEmbed(u) {
+  var m, q = '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+  if (!/youtu\.?be/i.test(u)) return null;
+  if (/youtube(-nocookie)?\.com\/embed\//i.test(u)) return /autoplay=/.test(u) ? u : u + (u.indexOf('?') < 0 ? q : '&autoplay=1&playsinline=1');
+  if ((m = u.match(/youtube\.com\/channel\/(UC[\w-]{20,})/i))) return 'https://www.youtube.com/embed/live_stream?channel=' + m[1] + '&autoplay=1&playsinline=1&rel=0';
+  if ((m = u.match(/youtu\.be\/([\w-]{11})/i)) || (m = u.match(/youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|shorts\/)([\w-]{11})/i))) return 'https://www.youtube.com/embed/' + m[1] + q;
+  return null;
+}
 function poster(on) { playerBox.classList.toggle('poster-on', on); }
 function overlay(modo, msg, btnTxt, onBtn) {
   ov.hidden = (modo === 'none'); ov.classList.toggle('ld', modo === 'loading');
@@ -921,12 +929,15 @@ function reproducir(c, usarAlt) {
   };
   loadTimer = setTimeout(function () { falla(t('errTimeout')); }, 12000);
 
+  // YouTube: acepta el link tal cual se copia (watch, youtu.be, /live/, /channel/UC…) y lo convierte a embed
+  var yt = ytEmbed(url); if (yt) { url = yt; it = Object.assign({}, it, { type: 'iframe' }); }
   // Canales que solo ofrecen página embebida
   if (it.type === 'iframe' || it.type === 'nosandbox' || (!/\.m3u8|\.mpd/i.test(url) && it.type !== 'm3u8')) {
     if (castActivo()) { toast(t('castNo')); castCanal = null; } // las páginas embebidas no se pueden enviar al Chromecast
     video.style.display = 'none';
     var f = document.createElement('iframe');
-    f.src = url; f.allowFullscreen = true; f.referrerPolicy = 'no-referrer';
+    f.src = url; f.allowFullscreen = true; f.referrerPolicy = yt ? 'strict-origin-when-cross-origin' : 'no-referrer'; // YouTube exige referer; sin él da error 153
+    if (window.__esTV) fsToggle(true);
     f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
     f.addEventListener('load', function () { if (mi === token) { clearTimeout(loadTimer); poster(false); overlay('none'); } });
     playerBox.insertBefore(f, playerBox.firstChild);
