@@ -1,5 +1,5 @@
 {
- "version": 73,
+ "version": 74,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -449,7 +449,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T01:27:32.692Z",
+ "updated": "2026-12-27T01:30:27.441Z",
  "ads": [
   {
    "id": "admxiujo9i",
@@ -460,7 +460,7 @@
   }
  ],
  "app": {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "notas": "Mejoras y estabilidad",
   "obligatoria": true,
   "apk": "https://github.com/jcarlos2028/srv-app/releases/latest/dowload/srv.apk"
