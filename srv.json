@@ -1,5 +1,5 @@
 {
- "version": 80,
+ "version": 81,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -261,17 +261,17 @@
      "live": true
     },
     {
-     "id": "nmy57o1miwd",
-     "name": "Taiwan +",
-     "url": "https://fastly.live.brightcove.com/6385235869112/ap-northeast-1/6282251407001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiaWU4OWZvLmVncmVzcy5pdjNqZDgiLCJhY2NvdW50X2lkIjoiNjI4MjI1MTQwNzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MjgyMjUxNDA3MDAxIl0sImp0aSI6IjYzODUyMzU4NjkxMTIifQ.4c-V1Ks3nBx9nRljtn5-jCNP_nLuWBbk-pw9BFWZfMQ/chunklist_hls540p.m3u8",
+     "id": "nmy57y7a8h5",
+     "name": "Televisa Guadalaja",
+     "url": "https://www.youtube.com/channel/UCRujF_YxVVFmTRWURQH-Cww",
      "type": "auto",
      "visible": true,
      "live": true
     },
     {
-     "id": "nmy57y7a8h5",
-     "name": "Televisa Guadalaja",
-     "url": "https://www.youtube.com/channel/UCRujF_YxVVFmTRWURQH-Cww",
+     "id": "nmy57o1miwd",
+     "name": "Taiwan +",
+     "url": "https://fastly.live.brightcove.com/6385235869112/ap-northeast-1/6282251407001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiaWU4OWZvLmVncmVzcy5pdjNqZDgiLCJhY2NvdW50X2lkIjoiNjI4MjI1MTQwNzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MjgyMjUxNDA3MDAxIl0sImp0aSI6IjYzODUyMzU4NjkxMTIifQ.4c-V1Ks3nBx9nRljtn5-jCNP_nLuWBbk-pw9BFWZfMQ/chunklist_hls540p.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -465,7 +465,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T02:18:33.492Z",
+ "updated": "2026-12-27T02:22:13.656Z",
  "ads": [
   {
    "id": "admxiujo9i",
