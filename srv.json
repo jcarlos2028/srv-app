@@ -1,5 +1,5 @@
 {
- "version": 81,
+ "version": 82,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -461,11 +461,19 @@
      "type": "m3u8",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy58svkjyw",
+     "name": "Camara 9 de Julio-UADE",
+     "url": "https://www.youtube.com/channel/UCJbgNz5VfETvD_wd4KiF2yQ",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   }
  ],
- "updated": "2026-12-27T02:22:13.656Z",
+ "updated": "2026-12-27T02:42:35.470Z",
  "ads": [
   {
    "id": "admxiujo9i",
