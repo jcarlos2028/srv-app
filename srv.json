@@ -1,5 +1,5 @@
 {
- "version": 83,
+ "version": 84,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -283,6 +283,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy58v9yfff",
+     "name": "Caracol Noticias",
+     "url": "https://www.youtube.com/channel/UC2Xq2PK-got3Rtz9ZJ32hLQ",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -481,7 +489,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T02:43:35.993Z",
+ "updated": "2026-12-27T02:44:11.729Z",
  "ads": [
   {
    "id": "admxiujo9i",
