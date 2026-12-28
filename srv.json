@@ -1,5 +1,5 @@
 {
- "version": 100,
+ "version": 101,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -119,7 +119,7 @@
     {
      "id": "nmy7o72ruki",
      "name": "Monumental Tv",
-     "url": "https://copacotf.desdeparaguay.net/monumentaltv/monumentaltv_py_med/chunklist_w2088416609.m3u8?",
+     "url": "https://copacotf.desdeparaguay.net/monumentaltv/monumentaltv_py_med/chunklist_w2088416609.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -537,7 +537,7 @@
    ]
   }
  ],
- "updated": "2026-12-28T19:43:23.047Z",
+ "updated": "2026-12-28T19:48:38.057Z",
  "ads": [
   {
    "id": "admxiujo9i",
