@@ -775,6 +775,40 @@ function descargarCatalogo() {
   return Promise.race([pedido, espera]);
 }
 
+/* ══════════════ Links que vencen (tokens): se vuelve a leer el catálogo al tocar un canal ══════════════ */
+function buscarItem(cat, id) {
+  for (var i = 0; i < cat.groups.length; i++) { var its = cat.groups[i].items; for (var k = 0; k < its.length; k++) if (its[k].id === id) return its[k]; }
+  return null;
+}
+function aplicarItemFresco(c, it) { // devuelve true si el link cambió
+  if (!it) return false;
+  var cambio = !c.item || c.item.url !== it.url || (it.alt && it.alt.url) !== (c.alt && c.alt.url);
+  c.item = it; c.alt = (it.alt && it.alt.url) ? it.alt : null; return cambio;
+}
+function refrescarItem(c, ms) { // nunca rechaza: si no hay red, sigue con el link que ya tiene
+  c.reft = Date.now();
+  var tope = new Promise(function (res) { setTimeout(function () { res(null); }, ms || 2500); });
+  return Promise.race([descargarCatalogo().catch(function () { return null; }), tope]).then(function (cat) {
+    return cat ? aplicarItemFresco(c, buscarItem(cat, c.id)) : false;
+  });
+}
+function reproducirFresco(c) { // al elegir un canal: si el catálogo tiene más de 1 min sin leerse, se actualiza antes de abrirlo
+  if (Date.now() - (c.reft || 0) < 60000) { reproducir(c); return; }
+  refrescarItem(c).then(function () { reproducir(c); });
+}
+function radioFresco(r) {
+  if (r === radioActual || Date.now() - (r.reft || 0) < 60000) { radioPlay(r); return; }
+  refrescarItem(r).then(function () { radioPlay(r); });
+}
+var ultimoRefresco = Date.now();
+function refrescarTodos() { // al volver a la app tras un rato, se actualizan los links de todos
+  if (Date.now() - ultimoRefresco < 600000) return; ultimoRefresco = Date.now();
+  descargarCatalogo().then(function (cat) {
+    [canales, radios, camaras].forEach(function (lista) { lista.forEach(function (c) { var it = buscarItem(cat, c.id); if (it) { aplicarItemFresco(c, it); c.reft = Date.now(); } }); });
+  }).catch(function () {});
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden) refrescarTodos(); });
+
 /* ══════════════ Estado general ══════════════ */
 var actual = null;      // canal de TV elegido (objeto)
 var ultimoTV = null;    // último canal de TV (para "Ver TV")
@@ -798,7 +832,7 @@ function renderCanales() {
     var d = document.createElement('span'); d.className = 'dot'; b.appendChild(d);
     b.appendChild(document.createTextNode(c.label));
     if (!c.item) { b.disabled = true; b.title = t('noSignal'); }
-    b.addEventListener('click', function () { reproducir(c); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    b.addEventListener('click', function () { reproducirFresco(c); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     grid.appendChild(b);
   });
   marcarActivo();
@@ -811,7 +845,7 @@ function renderCamaras() {
     var d = document.createElement('span'); d.className = 'dot'; b.appendChild(d);
     b.appendChild(document.createTextNode(c.label));
     if (!c.item) { b.disabled = true; b.title = t('noSignal'); }
-    b.addEventListener('click', function () { reproducir(c); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    b.addEventListener('click', function () { reproducirFresco(c); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     box.appendChild(b);
   });
   marcarActivo();
@@ -824,7 +858,7 @@ function renderRadios() {
     b.innerHTML = '<span class="play-ic"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="currentColor"/></svg></span><span class="eq on"><i></i><i></i><i></i></span>';
     b.appendChild(document.createTextNode(r.label));
     if (!r.item) { b.disabled = true; b.title = t('noSignal'); }
-    b.addEventListener('click', function () { radioPlay(r); });
+    b.addEventListener('click', function () { radioFresco(r); });
     box.appendChild(b);
   });
   marcarRadios();
@@ -832,7 +866,7 @@ function renderRadios() {
 document.querySelectorAll('[data-soon]').forEach(function (b) {
   b.addEventListener('click', function () { toast(t('soonToast', t(b.dataset.soon))); });
 });
-$('#b-srvtv').addEventListener('click', function () { if (canalSRV) reproducir(canalSRV); });
+$('#b-srvtv').addEventListener('click', function () { if (canalSRV) reproducirFresco(canalSRV); });
 
 /* ══════════════ Navegación (pantallas + botón volver, también el del celular) ══════════════ */
 var vista = 'home', histOK = true, drawerOpen = false;
@@ -918,11 +952,16 @@ function reproducir(c, usarAlt) {
   metadata(c.show || c.label, t('tvLive'));
   if (!url) { overlay('error', t('errLink'), t('retry'), function () { reproducir(c); }); return; }
   overlay('loading', t('connecting'));
-  var reintentar = function () { reproducir(c); };
+  var reintentar = function () { c.reft = 0; reproducirFresco(c); };
   var debug = /debug/.test(location.hash);
   var falla = function (m, det) {
     if (mi !== token) return;
     clearTimeout(loadTimer);
+    if (!usarAlt && Date.now() - (c.reft || 0) > 20000) { // el link pudo vencer: se relee el catálogo y, si hay uno nuevo, se reintenta solo
+      overlay('loading', t('connecting'));
+      refrescarItem(c, 3500).then(function (cambio) { if (mi !== token) return; if (cambio) reproducir(c); else falla(m, det); });
+      return;
+    }
     if (c.alt && !usarAlt) { reproducir(c, true); return; } // plan B: reproductor embebido
     console.warn('Señal falló:', c.label, det || m || '');
     overlay('error', (m || t('errSignal')) + (debug && det ? ' [' + det + ']' : ''), t('retry'), reintentar);
