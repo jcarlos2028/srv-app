@@ -1,5 +1,5 @@
 {
- "version": 97,
+ "version": 98,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -323,6 +323,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy7omy3c4x",
+     "name": "Ñande Jara Ñe'e",
+     "url": "https://copacogen.desdeparaguay.net/nandejaraneetv/nandejaraneetv/playlist.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -521,7 +529,7 @@
    ]
   }
  ],
- "updated": "2026-12-28T19:36:06.240Z",
+ "updated": "2026-12-28T19:41:09.711Z",
  "ads": [
   {
    "id": "admxiujo9i",
