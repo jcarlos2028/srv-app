@@ -1,5 +1,5 @@
 {
- "version": 90,
+ "version": 91,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -96,6 +96,14 @@
      "id": "nmxibzeddm3",
      "name": "Tv Max - Santa Rita",
      "url": "https://tvmaxima.ddns.net/memfs/aa1f9209-0def-4cff-b26d-c4bd0f4aac8a_output_0.m3u8?session=6pZA5NRSvjStTnfUTRe37Q",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmy74tm6i7r",
+     "name": "LaTele",
+     "url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/chunklist_w668160601.m3u8?k=7e7068bfa7cb82c2d11023bc96ef9c10e85318ca7963ce28d62cc4b1144474b4&exp=1798453443",
      "type": "auto",
      "visible": true,
      "live": true
@@ -307,14 +315,6 @@
      "type": "auto",
      "visible": true,
      "live": true
-    },
-    {
-     "id": "nmy74tm6i7r",
-     "name": "LaTele",
-     "url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/chunklist_w668160601.m3u8?k=7e7068bfa7cb82c2d11023bc96ef9c10e85318ca7963ce28d62cc4b1144474b4&exp=1798453443",
-     "type": "auto",
-     "visible": true,
-     "live": true
     }
    ]
   },
@@ -513,7 +513,7 @@
    ]
   }
  ],
- "updated": "2026-12-28T10:26:28.533Z",
+ "updated": "2026-12-28T10:27:07.894Z",
  "ads": [
   {
    "id": "admxiujo9i",
