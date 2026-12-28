@@ -1,5 +1,5 @@
 {
- "version": 99,
+ "version": 100,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -125,18 +125,18 @@
      "live": true
     },
     {
-     "id": "c045",
-     "name": "Foz TV",
-     "type": "m3u8",
-     "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47_output_0.m3u8?session=9TUFkY64rd5Ku7FyRWMbMB",
+     "id": "nmy7omy3c4x",
+     "name": "Ñande Jara Ñe'e",
+     "url": "https://copacogen.desdeparaguay.net/nandejaraneetv/nandejaraneetv/playlist.m3u8",
+     "type": "auto",
      "visible": true,
      "live": true
     },
     {
-     "id": "br_redetv",
-     "name": "Rede TV PR",
-     "type": "auto",
-     "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w1128736808.m3u8",
+     "id": "c045",
+     "name": "Foz TV",
+     "type": "m3u8",
+     "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47_output_0.m3u8?session=9TUFkY64rd5Ku7FyRWMbMB",
      "visible": true,
      "live": true
     },
@@ -149,9 +149,25 @@
      "live": true
     },
     {
+     "id": "br_redetv",
+     "name": "Rede TV PR",
+     "type": "auto",
+     "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w1128736808.m3u8",
+     "visible": true,
+     "live": true
+    },
+    {
      "id": "nmxzdn68a5l",
      "name": "BAND",
      "url": "https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmy7onshrcp",
+     "name": "C9N",
+     "url": "https://ddycmnicl95kp.cloudfront.net/live/qnxsy62odjyb/master.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -320,22 +336,6 @@
      "id": "nmy5rv12ggy",
      "name": "Power Rangers- BR",
      "url": "https://www.youtube.com/channel/UCE3_4WG166NcyQPcRtgGWkQ",
-     "type": "auto",
-     "visible": true,
-     "live": true
-    },
-    {
-     "id": "nmy7omy3c4x",
-     "name": "Ñande Jara Ñe'e",
-     "url": "https://copacogen.desdeparaguay.net/nandejaraneetv/nandejaraneetv/playlist.m3u8",
-     "type": "auto",
-     "visible": true,
-     "live": true
-    },
-    {
-     "id": "nmy7onshrcp",
-     "name": "C9N",
-     "url": "https://ddycmnicl95kp.cloudfront.net/live/qnxsy62odjyb/master.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -537,7 +537,7 @@
    ]
   }
  ],
- "updated": "2026-12-28T19:41:49.353Z",
+ "updated": "2026-12-28T19:43:23.047Z",
  "ads": [
   {
    "id": "admxiujo9i",
