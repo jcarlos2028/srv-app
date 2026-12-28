@@ -1,5 +1,5 @@
 {
- "version": 95,
+ "version": 96,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -113,6 +113,14 @@
      "name": "Tv Al Aire - Caaguazu",
      "url": "https://video.hostingcaaguazu.com:19360/tvairepy/tvairepy.m3u8",
      "type": "m3u8",
+     "visible": true,
+     "live": true
+    },
+    {
+     "id": "nmy7o72ruki",
+     "name": "Monumental Tv",
+     "url": "https://copacotf.desdeparaguay.net/monumentaltv/monumentaltv_py_med/chunklist_w2088416609.m3u8?",
+     "type": "auto",
      "visible": true,
      "live": true
     },
@@ -315,14 +323,6 @@
      "type": "auto",
      "visible": true,
      "live": true
-    },
-    {
-     "id": "nmy7o72ruki",
-     "name": "Monumental Tv",
-     "url": "https://copacotf.desdeparaguay.net/monumentaltv/monumentaltv_py_med/chunklist_w2088416609.m3u8?",
-     "type": "auto",
-     "visible": true,
-     "live": true
     }
    ]
   },
@@ -521,7 +521,7 @@
    ]
   }
  ],
- "updated": "2026-12-28T19:28:58.968Z",
+ "updated": "2026-12-28T19:29:53.029Z",
  "ads": [
   {
    "id": "admxiujo9i",
