@@ -1,5 +1,5 @@
 {
- "version": 89,
+ "version": 90,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -307,6 +307,14 @@
      "type": "auto",
      "visible": true,
      "live": true
+    },
+    {
+     "id": "nmy74tm6i7r",
+     "name": "LaTele",
+     "url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/chunklist_w668160601.m3u8?k=7e7068bfa7cb82c2d11023bc96ef9c10e85318ca7963ce28d62cc4b1144474b4&exp=1798453443",
+     "type": "auto",
+     "visible": true,
+     "live": true
     }
    ]
   },
@@ -505,7 +513,7 @@
    ]
   }
  ],
- "updated": "2026-12-28T10:23:17.937Z",
+ "updated": "2026-12-28T10:26:28.533Z",
  "ads": [
   {
    "id": "admxiujo9i",
