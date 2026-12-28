@@ -1,5 +1,5 @@
 {
- "version": 103,
+ "version": 104,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -101,6 +101,14 @@
      "live": true
     },
     {
+     "id": "nmy7onshrcp",
+     "name": "C9N",
+     "url": "https://ddycmnicl95kp.cloudfront.net/live/qnxsy62odjyb/master.m3u8",
+     "type": "auto",
+     "visible": true,
+     "live": true
+    },
+    {
      "id": "nmy74tm6i7r",
      "name": "LaTele",
      "url": "https://copacotf.desdeparaguay.net/latele/latele_py_med/chunklist_w1059616311.m3u8?k=7f9fdec693c6bac5fefd2b5d74143dad4c572b8593a9533236fd44a580ca980c&exp=1798487449",
@@ -160,14 +168,6 @@
      "id": "nmxzdn68a5l",
      "name": "BAND",
      "url": "https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8",
-     "type": "auto",
-     "visible": true,
-     "live": true
-    },
-    {
-     "id": "nmy7onshrcp",
-     "name": "C9N",
-     "url": "https://ddycmnicl95kp.cloudfront.net/live/qnxsy62odjyb/master.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -537,7 +537,7 @@
    ]
   }
  ],
- "updated": "2026-12-28T19:55:30.051Z",
+ "updated": "2026-12-28T19:57:43.254Z",
  "ads": [
   {
    "id": "admxiujo9i",
