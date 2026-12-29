@@ -1,5 +1,5 @@
 {
- "version": 108,
+ "version": 109,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -302,8 +302,8 @@
     },
     {
      "id": "nmy57o1miwd",
-     "name": "Taiwan +",
-     "url": "https://fastly.live.brightcove.com/6385235869112/ap-northeast-1/6282251407001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiaWU4OWZvLmVncmVzcy5pdjNqZDgiLCJhY2NvdW50X2lkIjoiNjI4MjI1MTQwNzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MjgyMjUxNDA3MDAxIl0sImp0aSI6IjYzODUyMzU4NjkxMTIifQ.4c-V1Ks3nBx9nRljtn5-jCNP_nLuWBbk-pw9BFWZfMQ/chunklist_hls540p.m3u8",
+     "name": "NHK",
+     "url": "https://media-tyo.hls.nhkworld.jp/hls/w/live/1/sig/b95e9aa9a33513b4d3416b7a201ec82c0d5e59c711f7fb0191d49f299d05b62e/a1.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -537,7 +537,7 @@
    ]
   }
  ],
- "updated": "2026-12-29T16:43:50.314Z",
+ "updated": "2026-12-29T17:03:43.398Z",
  "ads": [
   {
    "id": "admxiujo9i",
