@@ -1,5 +1,5 @@
 {
- "version": 109,
+ "version": 110,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -127,7 +127,7 @@
     {
      "id": "nmy7o72ruki",
      "name": "Monumental Tv",
-     "url": "https://copacotf.desdeparaguay.net/monumentaltv/monumentaltv_py_med/chunklist_w1840467099.m3u8?k=b24e074e9d933fb5b35cbd08099532902202a688fc8c00a8ee3b01b904485ed8&exp=1798487656",
+     "url": "https://copacotf.desdeparaguay.net/monumentaltv/monumentaltv_py_alta/chunklist_w1890584921.m3u8?k=f43b199d2f8c449bf636b7c1d53bdb59e166c4364a54141b5f3a1071a8f286af&exp=1798564525",
      "type": "auto",
      "visible": true,
      "live": true
@@ -537,7 +537,7 @@
    ]
   }
  ],
- "updated": "2026-12-29T17:03:43.398Z",
+ "updated": "2026-12-29T17:16:59.679Z",
  "ads": [
   {
    "id": "admxiujo9i",
