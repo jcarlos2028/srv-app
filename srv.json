@@ -1,5 +1,5 @@
 {
- "version": 110,
+ "version": 111,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -303,7 +303,7 @@
     {
      "id": "nmy57o1miwd",
      "name": "NHK",
-     "url": "https://media-tyo.hls.nhkworld.jp/hls/w/live/1/sig/b95e9aa9a33513b4d3416b7a201ec82c0d5e59c711f7fb0191d49f299d05b62e/a1.m3u8",
+     "url": "https://media-osa.hls.nhkworld.jp/hls/w/live/1/sig/447d4a8b8bab173949465f755c1df49b12ade29f8820e3378f271e2df9a8df1d/a1.m3u8",
      "type": "auto",
      "visible": true,
      "live": true
@@ -537,7 +537,7 @@
    ]
   }
  ],
- "updated": "2026-12-29T17:16:59.679Z",
+ "updated": "2026-12-29T17:19:44.146Z",
  "ads": [
   {
    "id": "admxiujo9i",
