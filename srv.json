@@ -1,5 +1,5 @@
 {
- "version": 105,
+ "version": 106,
  "config": {
   "whatsapp": "595983408836",
   "adsUrl": "",
@@ -111,7 +111,7 @@
     {
      "id": "nmy74tm6i7r",
      "name": "LaTele",
-     "url": "https://copacotf.desdeparaguay.net/latele/latele_py_med/chunklist_w1059616311.m3u8?k=7f9fdec693c6bac5fefd2b5d74143dad4c572b8593a9533236fd44a580ca980c&exp=1798487449",
+     "url": "https://copacotf.desdeparaguay.net/latele/latele_py_med/chunklist_w1133354201.m3u8?k=68642524dec08961dc9812a5843a8dcee2d65a2892dc806bf471bcd9a76138aa&exp=1798539099",
      "type": "auto",
      "visible": true,
      "live": true
@@ -537,7 +537,7 @@
    ]
   }
  ],
- "updated": "2026-12-29T10:51:35.968Z",
+ "updated": "2026-12-29T10:51:56.380Z",
  "ads": [
   {
    "id": "admxiujo9i",
